@@ -40,11 +40,12 @@ const LiquidChromeBackground = () => {
   return (
     <>
       {backgroundState.shouldRender && (
-        <div 
+        <div
           className="fixed inset-0 z-0"
           style={{
             opacity: backgroundState.opacity,
-            transition: 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+            transition: 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
+            pointerEvents: 'none'
           }}
         >
           <LiquidChrome
@@ -54,6 +55,7 @@ const LiquidChromeBackground = () => {
             frequencyX={2.2}
             frequencyY={1.6}
             interactive={true}
+            style={{ pointerEvents: 'auto' }}
           />
         </div>
       )}
