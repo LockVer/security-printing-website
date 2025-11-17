@@ -1,12 +1,12 @@
 import React, { useRef } from 'react';
 import { useSlotMachineFlip } from '../../hooks/animations';
 
-const NavItem = ({ children, href, isActive = false }) => {
-  const whiteTextRef = useRef();
+const NavItem = ({ children, href, isActive = false, isDark = true }) => {
+  const defaultTextRef = useRef();
   const orangeTextRef = useRef();
   
   const { play, reverse } = useSlotMachineFlip(
-    { white: whiteTextRef, orange: orangeTextRef },
+    { white: defaultTextRef, orange: orangeTextRef },
     {
       duration: 0.3,
       distance: '100%'
@@ -22,8 +22,8 @@ const NavItem = ({ children, href, isActive = false }) => {
       style={{ height: '1em', lineHeight: '1em' }}
     >
       <span 
-        ref={whiteTextRef}
-        className="block text-white font-helvetica text-base whitespace-nowrap"
+        ref={defaultTextRef}
+        className={`block font-helvetica text-base whitespace-nowrap transition-colors duration-300 ${isDark ? 'text-white' : 'text-black'}`}
         style={{ lineHeight: '1em' }}
       >
         {children}
