@@ -73,8 +73,16 @@ const PartnersSection = () => {
             
             {/* Benefits Bar */}
             <div className="flex justify-center">
-              <div className="bg-gray-300 rounded px-6 py-4 max-w-4xl">
-                <p className="font-helvetica text-sm leading-normal text-black text-center">
+              <div
+                className="bg-gray-300 rounded-3xl px-16 py-8"
+                style={{
+                  transform: activeIndex === 0 ? 'translateY(0)' : 'translateY(50px)',
+                  opacity: activeIndex === 0 ? 1 : 0,
+                  transition: 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease',
+                  pointerEvents: activeIndex === 0 ? 'auto' : 'none'
+                }}
+              >
+                <p className="font-helvetica text-xl lg:text-2xl xl:text-3xl leading-relaxed text-black text-center whitespace-nowrap">
                   High efficiency/Strategic reserves/Government centralized procurement/Stable supply/Low risk
                 </p>
               </div>

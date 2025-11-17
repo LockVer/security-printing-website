@@ -122,7 +122,14 @@ const ParticleCircle = ({
   }, [isHovered, config, highlight]);
 
   return (
-    <div className="particle-circle-float">
+    <div
+      className="particle-circle-float"
+      style={{
+        marginLeft: highlight ? '5px' : '-25px',
+        marginRight: highlight ? '5px' : '-25px',
+        transition: 'margin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)'
+      }}
+    >
       <div
         className={`relative flex items-center justify-center shrink-0 cursor-pointer ${highlight ? 'highlight' : ''}`}
         onMouseEnter={(e) => {
