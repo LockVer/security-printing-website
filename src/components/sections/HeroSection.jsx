@@ -1,28 +1,35 @@
 import React, { useRef } from 'react'
-import { useSlotMachineFlip } from '../../hooks/animations'
+import { useSlotMachineFlip, useImageZoom } from '../../hooks/animations'
+import { useBackground } from '../../contexts/BackgroundContext'
 import intaglioTech from '../../assets/images/intaglio-tech.png'
 import techCardBg from '../../assets/images/tech-card-bg.svg'
 import chevronRight from '../../assets/images/chevron-right.svg'
 
 const HeroSection = () => {
+  const { show3DBackground } = useBackground();
   const viewMoreWhiteRef = useRef();
   const viewMoreOrangeRef = useRef();
+  const intaglioImageRef = useRef();
   
   const { play, reverse } = useSlotMachineFlip(
     { white: viewMoreWhiteRef, orange: viewMoreOrangeRef },
     { duration: 0.3 }
   );
   
+  const imageZoom = useImageZoom(intaglioImageRef);
+  
+  const textColor = show3DBackground ? 'text-white' : 'text-bg-dark';
+  
   return (
-    <section className="text-white">
+    <section className={`transition-colors duration-800 ${textColor}`}>
       {/* Main Content Area - matches data-layer-id="163:6139" */}
       <div className="h-220 flex flex-row gap-66 justify-start items-end px-18 pb-57">
         {/* Mission Text - Left side - width: 787px */}
         <div className="w-197 flex flex-col gap-4 justify-start items-start">
-          <h1 className="w-197 h-14 font-helvetica font-bold text-5xl leading-tight text-white">
+          <h1 className={`w-197 h-14 font-helvetica font-bold text-5xl leading-tight ${textColor}`}>
             INNOVATIVE SECURITY PRINTING
           </h1>
-          <p className="w-172 h-17 font-helvetica text-xl leading-relaxed text-white">
+          <p className={`w-172 h-17 font-helvetica text-xl leading-relaxed ${textColor}`}>
             Safeguarding national tax governance security with innovative anti-counterfeiting technology, 
             becoming a trusted strategic partner for governments around the world!
           </p>
@@ -75,11 +82,20 @@ const HeroSection = () => {
             </p>
             {/* Technology details - gap:26px */}
             <div className="w-83 flex flex-row gap-7 justify-start items-start">
-              {/* Technology Image - 168px × 102px, using background-image style */}
+              {/* Technology Image - 168px × 102px */}
               <div 
-                className="w-42 h-26 flex-shrink-0 bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: `url(${intaglioTech})` }}
-              />
+                className="w-42 h-26 flex-shrink-0 overflow-hidden rounded"
+                onMouseEnter={imageZoom.play}
+                onMouseLeave={imageZoom.reverse}
+              >
+                <img
+                  ref={intaglioImageRef}
+                  src={intaglioTech}
+                  alt="Intaglio Technology"
+                  className="w-full h-full object-cover"
+                  style={{ transformOrigin: 'center center' }}
+                />
+              </div>
               
               {/* Technology Text - 228px */}
               <div className="w-57 flex flex-col gap-1 justify-start items-start">
