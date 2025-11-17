@@ -1,4 +1,6 @@
-import React from 'react'
+import React, { useRef, useEffect } from 'react'
+import { useBackground } from '../../contexts/BackgroundContext'
+import { useTextReveal } from '../../hooks/animations'
 import chevronRightWhite from '../../assets/images/chevron-right-white.svg'
 import AnimatedButton from '../common/AnimatedButton'
 import solution1 from '../../assets/images/solution-1.png'
@@ -8,8 +10,42 @@ import solution4 from '../../assets/images/solution-4.png'
 import solution5 from '../../assets/images/solution-5.png'
 
 const SolutionsSection = () => {
+  const { show3DBackground } = useBackground();
+  const textColor = show3DBackground ? 'text-white' : 'text-bg-dark';
+  
+  const titleRef = useRef();
+  const contentRef = useRef();
+  
+  const { play, reset } = useTextReveal(titleRef, contentRef, {
+    titleDuration: 1,
+    contentDuration: 3,
+    motionBlur: true,
+    blurAmount: 8
+  });
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            reset();
+            setTimeout(() => play(), 100);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+    
+    const section = document.querySelector('[data-section="solutions"]');
+    if (section) {
+      observer.observe(section);
+    }
+    
+    return () => observer.disconnect();
+  }, []);
+  
   return (
-    <section className="bg-primary-red text-white">
+    <section className={`transition-colors duration-800 ${textColor}`}>
       <div className="px-4 sm:px-8 lg:px-18 pt-12 pb-45">
         {/* Content Container */}
         <div className="flex flex-col gap-12">
@@ -83,12 +119,19 @@ const SolutionsSection = () => {
             
             {/* Description Section */}
             <div className="flex flex-col gap-5 px-0 lg:px-110 text-center lg:text-left">
-              <h3 className="font-helvetica text-xl sm:text-2xl font-normal leading-normal text-white">
-                Security Printing Safeguards National Fiscal Revenue
-              </h3>
-              <p className="font-helvetica text-xs leading-normal text-white">
-                Leveraging our professional printing technology and anti-counterfeiting processes, we have developed a diversified product portfolio. This includes anti-counterfeit tax stamps, securities, confidential documents, anti-counterfeit ID cards, and instant lottery tickets—all featuring high security attributes and integrating multiple anti-counterfeiting technologies. Through advanced printing techniques and digital quality control, we ensure each printed item delivers both functionality and security.
-              </p>
+              <div className="overflow-hidden">
+                <h3 
+                  ref={titleRef}
+                  className="font-helvetica text-xl sm:text-2xl font-normal leading-normal text-white"
+                >
+                  Security Printing Safeguards National Fiscal Revenue
+                </h3>
+              </div>
+              <div ref={contentRef} className="overflow-hidden">
+                <p className="font-helvetica text-xs leading-normal text-white">
+                  Leveraging our professional printing technology and anti-counterfeiting processes, we have developed a diversified product portfolio. This includes anti-counterfeit tax stamps, securities, confidential documents, anti-counterfeit ID cards, and instant lottery tickets—all featuring high security attributes and integrating multiple anti-counterfeiting technologies. Through advanced printing techniques and digital quality control, we ensure each printed item delivers both functionality and security.
+                </p>
+              </div>
             </div>
           </div>
         </div>
