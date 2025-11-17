@@ -1,28 +1,27 @@
-import React from 'react'
+import React, { useState } from 'react'
 import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
 import AnimatedButton from '../common/AnimatedButton'
+import ParticleCircle from '../common/ParticleCircle'
 
 const PartnersSection = () => {
+  const [activeIndex, setActiveIndex] = useState(0) // 默认第一个圆是活跃状态
+
   const businessPrinciples = [
     {
       title: "Manufactured & supplied",
-      color: "text-accent-orange",
-      size: "large"
+      size: "medium",
     },
     {
       title: "Local factory",
-      color: "text-black",
-      size: "medium"
+      size: "medium",
     },
     {
-      title: "Technical Support", 
-      color: "text-black",
-      size: "medium"
+      title: "Technical Support",
+      size: "medium",
     },
     {
       title: "Customization",
-      color: "text-black", 
-      size: "medium"
+      size: "medium",
     }
   ]
 
@@ -59,24 +58,16 @@ const PartnersSection = () => {
           
           {/* Bottom Section - Business Circles and Benefits */}
           <div className="flex flex-col gap-8">
-            {/* Business Circles */}
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-0 lg:-space-x-3 overflow-x-auto">
+            {/* Business Circles with Particle Effect */}
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-0 lg:-space-x-12 py-8">
               {businessPrinciples.map((principle, index) => (
-                <div 
+                <ParticleCircle
                   key={index}
-                  className={`
-                    flex items-center justify-center border border-black rounded-full shrink-0
-                    ${principle.size === 'large' ? 'w-64 h-64 lg:w-65 lg:h-65' : 'w-52 h-52 lg:w-52 lg:h-52'}
-                    px-6 py-6
-                  `}
-                >
-                  <p className={`
-                    font-helvetica text-lg sm:text-xl lg:text-2xl leading-normal text-center max-w-38
-                    ${principle.color}
-                  `}>
-                    {principle.title}
-                  </p>
-                </div>
+                  title={principle.title}
+                  size={principle.size}
+                  highlight={index === activeIndex}
+                  onMouseEnter={() => setActiveIndex(index)}
+                />
               ))}
             </div>
             
