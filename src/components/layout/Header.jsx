@@ -127,13 +127,13 @@ const Header = () => {
   }, []);
   
   const navItems = [
-    { label: 'Top', href: '#', active: true },
+    { label: 'Top', href: '#'},
     { label: 'Solutions', href: '#' },
     { label: 'News', href: '#' },
     { label: 'Products', href: '#' },
     { label: 'Tech & Design +', href: '#' },
     { label: 'Business', href: '#' },
-    { label: 'Contact', href: '#' }
+    { label: 'Contact', href: '#',active: true }
   ];
   
   return (
