@@ -137,9 +137,9 @@ const Header = () => {
   ];
   
   return (
-    <header 
-      ref={headerRef} 
-      className="w-full fixed top-0 left-0 z-20" 
+    <header
+      ref={headerRef}
+      className="w-full fixed top-0 left-0 z-50"
       style={{ opacity: 0 }}
     >
       <div className="flex items-center justify-between px-10 py-9">
@@ -149,8 +149,10 @@ const Header = () => {
         </div>
         
         {/* Navigation */}
-        <nav 
-          className="rounded px-6 py-6 flex items-center gap-8 h-[70px] bg-white/10 backdrop-blur-md transition-colors duration-300"
+        <nav
+          className={`rounded px-6 py-6 flex items-center gap-8 h-[70px] backdrop-blur-xl transition-colors duration-300 ${
+            isDarkBackground ? 'bg-black/30' : 'bg-white/30'
+          }`}
         >
           {navItems.map((item, index) => (
             <NavItem key={index} href={item.href} isActive={item.active} isDark={isDarkBackground}>
