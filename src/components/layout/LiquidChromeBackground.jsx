@@ -1,51 +1,145 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import LiquidChrome from '../animations/LiquidChrome';
+import { BackgroundContext } from '../../contexts/BackgroundContext';
 
-const LiquidChromeBackground = () => {
-  const [backgroundState, setBackgroundState] = useState({
-    opacity: 1,
-    isVisible: true,
-    shouldRender: true
-  });
-  
-  const servicesRef = useRef(null);
+const LiquidChromeBackground = ({ children }) => {
+  const backgroundRef = useRef();
+  const [show3DBackground, setShow3DBackground] = useState(true);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   
   useEffect(() => {
-    const servicesSection = document.querySelector('#services');
-    if (!servicesSection) return;
-    
-    servicesRef.current = servicesSection;
-    
-    const observer = new IntersectionObserver(handleIntersection, {
-      threshold: [0, 0.25, 0.5, 0.75, 1],
-      rootMargin: '0px 0px -100px 0px'
-    });
-    
-    observer.observe(servicesSection);
-    
-    return () => observer.disconnect();
+    console.log('[LiquidChrome] Component mounted, show3DBackground:', show3DBackground);
   }, []);
   
-  const handleIntersection = useCallback((entries) => {
-    entries.forEach(entry => {
-      const opacity = Math.max(0, 1 - entry.intersectionRatio);
-      setBackgroundState(prev => ({
-        ...prev,
-        opacity,
-        shouldRender: opacity > 0.01
-      }));
-    });
+  useEffect(() => {
+    console.log('[LiquidChrome] State changed - show3DBackground:', show3DBackground, 'isTransitioning:', isTransitioning);
+  }, [show3DBackground, isTransitioning]);
+  
+  useEffect(() => {
+    const solutionsSection = document.querySelector('[data-section="solutions"]');
+    const contactSection = document.querySelector('[data-section="contact"]');
+    
+    if (!solutionsSection) {
+      console.log('[LiquidChrome] Solutions section not found');
+      return;
+    }
+    
+    console.log('[LiquidChrome] Setting up observers');
+    
+    let hasTriggeredFadeOut = false;
+    let hasTriggeredFadeIn = false;
+    
+    const solutionsObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          const rect = entry.boundingClientRect;
+          const viewportHeight = window.innerHeight;
+          const sectionMiddle = rect.top + rect.height / 2;
+          const isMiddleInViewport = sectionMiddle < viewportHeight && sectionMiddle > 0;
+          const isScrollingDown = rect.top < viewportHeight / 2;
+          
+          console.log('[LiquidChrome] Solutions intersection:', {
+            isIntersecting: entry.isIntersecting,
+            intersectionRatio: entry.intersectionRatio.toFixed(2),
+            sectionMiddle: sectionMiddle.toFixed(0),
+            viewportHeight,
+            isMiddleInViewport,
+            isScrollingDown,
+            hasTriggeredFadeOut,
+            hasTriggeredFadeIn
+          });
+          
+          if (isMiddleInViewport && !hasTriggeredFadeOut && isScrollingDown) {
+            console.log('[LiquidChrome] Section middle in viewport (scrolling down), triggering fade out');
+            hasTriggeredFadeOut = true;
+            hasTriggeredFadeIn = false;
+            
+            if (backgroundRef.current) {
+              gsap.to(backgroundRef.current, {
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power2.inOut',
+                onComplete: () => {
+                  console.log('[LiquidChrome] Fade out complete');
+                  setShow3DBackground(false);
+                }
+              });
+            }
+          }
+          
+          if (!isMiddleInViewport && hasTriggeredFadeOut && !hasTriggeredFadeIn && rect.top > 0) {
+            console.log('[LiquidChrome] Section middle left viewport (scrolling up), triggering fade in');
+            hasTriggeredFadeIn = true;
+            hasTriggeredFadeOut = false;
+            setShow3DBackground(true);
+            
+            setTimeout(() => {
+              if (backgroundRef.current) {
+                gsap.fromTo(backgroundRef.current,
+                  { opacity: 0 },
+                  {
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: 'power2.inOut'
+                  }
+                );
+              }
+            }, 50);
+          }
+        });
+      },
+      {
+        threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+        rootMargin: '0px'
+      }
+    );
+    
+    solutionsObserver.observe(solutionsSection);
+    
+    let contactObserver;
+    if (contactSection) {
+      contactObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            console.log('[LiquidChrome] Contact intersection:', {
+              isIntersecting: entry.isIntersecting,
+              intersectionRatio: entry.intersectionRatio.toFixed(2)
+            });
+            
+            if (entry.isIntersecting && entry.intersectionRatio > 0) {
+              console.log('[LiquidChrome] Contact in view, showing background');
+              setShow3DBackground(true);
+              if (backgroundRef.current) {
+                gsap.set(backgroundRef.current, { opacity: 1 });
+              }
+            }
+          });
+        },
+        {
+          threshold: [0, 0.1],
+          rootMargin: '0px'
+        }
+      );
+      
+      contactObserver.observe(contactSection);
+    }
+    
+    return () => {
+      solutionsObserver.disconnect();
+      if (contactObserver) {
+        contactObserver.disconnect();
+      }
+    };
   }, []);
   
   return (
-    <>
-      {backgroundState.shouldRender && (
+    <BackgroundContext.Provider value={{ show3DBackground }}>
+      {show3DBackground && (
         <div 
+          ref={backgroundRef}
           className="fixed inset-0 z-0"
-          style={{
-            opacity: backgroundState.opacity,
-            transition: 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
-          }}
+          style={{ opacity: 1 }}
         >
           <LiquidChrome
             baseColor={[0.3, 0.1, 0]}
@@ -57,7 +151,8 @@ const LiquidChromeBackground = () => {
           />
         </div>
       )}
-    </>
+      {children}
+    </BackgroundContext.Provider>
   );
 };
 
