@@ -55,6 +55,10 @@ const LiquidChromeBackground = ({ children }) => {
             hasTriggeredFadeOut = true;
             hasTriggeredFadeIn = false;
 
+            // 立即更新状态，让文字颜色变化
+            console.log('[LiquidChrome] Setting show3DBackground to FALSE');
+            setShow3DBackground(false);
+
             if (backgroundRef.current) {
               gsap.to(backgroundRef.current, {
                 opacity: 0,
@@ -68,6 +72,10 @@ const LiquidChromeBackground = ({ children }) => {
             console.log('[LiquidChrome] Section middle left viewport (scrolling up), triggering fade in');
             hasTriggeredFadeIn = true;
             hasTriggeredFadeOut = false;
+
+            // 立即更新状态，让文字颜色变化
+            console.log('[LiquidChrome] Setting show3DBackground to TRUE');
+            setShow3DBackground(true);
 
             if (backgroundRef.current) {
               gsap.to(backgroundRef.current, {
@@ -99,6 +107,7 @@ const LiquidChromeBackground = ({ children }) => {
             
             if (entry.isIntersecting && entry.intersectionRatio > 0) {
               console.log('[LiquidChrome] Contact in view, showing background');
+              setShow3DBackground(true);
               if (backgroundRef.current) {
                 gsap.to(backgroundRef.current, {
                   opacity: 1,

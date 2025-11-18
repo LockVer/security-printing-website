@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { useGalleryNavigation } from '../../hooks/animations';
+import { useBackground } from '../../contexts/BackgroundContext';
 import GalleryCard from './GalleryCard';
 
 /**
@@ -16,6 +17,13 @@ const ImageGallery = ({
 }) => {
   const galleryRef = useRef();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { show3DBackground } = useBackground();
+
+  // 根据背景设置按钮和指示器颜色
+  const buttonBgColor = show3DBackground ? 'bg-white/20 hover:bg-white/40 border-white/30' : 'bg-black/20 hover:bg-black/40 border-black/30';
+  const buttonTextColor = show3DBackground ? 'text-white' : 'text-black';
+  const indicatorActiveColor = show3DBackground ? 'bg-white' : 'bg-black';
+  const indicatorInactiveColor = show3DBackground ? 'bg-white/40 hover:bg-white/60' : 'bg-black/40 hover:bg-black/60';
 
   // 使用画廊导航Hook
   const {
@@ -91,7 +99,7 @@ const ImageGallery = ({
       <div className="gallery__controls absolute top-1/3 left-0 right-0 flex justify-between px-4 -translate-y-1/2 pointer-events-none">
         <button
           onClick={handlePrev}
-          className="pointer-events-auto w-12 h-12 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white flex items-center justify-center transition-colors border border-white/30"
+          className={`pointer-events-auto w-12 h-12 rounded-full backdrop-blur-sm flex items-center justify-center transition-colors border ${buttonBgColor} ${buttonTextColor}`}
           aria-label="Previous"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -100,7 +108,7 @@ const ImageGallery = ({
         </button>
         <button
           onClick={handleNext}
-          className="pointer-events-auto w-12 h-12 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm text-white flex items-center justify-center transition-colors border border-white/30"
+          className={`pointer-events-auto w-12 h-12 rounded-full backdrop-blur-sm flex items-center justify-center transition-colors border ${buttonBgColor} ${buttonTextColor}`}
           aria-label="Next"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -120,8 +128,8 @@ const ImageGallery = ({
             }}
             className={`w-2 h-2 rounded-full transition-all ${
               index === currentIndex
-                ? 'bg-white w-8'
-                : 'bg-white/40 hover:bg-white/60'
+                ? `${indicatorActiveColor} w-8`
+                : indicatorInactiveColor
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />

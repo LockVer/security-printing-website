@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { useTextReveal } from '../../hooks/animations';
+import { useBackground } from '../../contexts/BackgroundContext';
 
 /**
  * GalleryCard - 画廊卡片组件
@@ -21,6 +22,11 @@ const GalleryCard = ({
 }) => {
   const titleRef = useRef();
   const contentRef = useRef();
+  const { show3DBackground } = useBackground();
+
+  // 根据背景设置文字颜色
+  const titleColor = show3DBackground ? 'text-white' : 'text-black';
+  const descriptionColor = show3DBackground ? 'text-white/80' : 'text-black/80';
 
   // 使用文字揭示动画Hook
   const { play, reset } = useTextReveal(titleRef, contentRef, {
@@ -65,7 +71,7 @@ const GalleryCard = ({
         <div className="overflow-hidden">
           <h3
             ref={titleRef}
-            className="text-2xl font-bold text-white"
+            className={`text-2xl font-bold transition-colors duration-800 ${titleColor}`}
           >
             {title}
           </h3>
@@ -79,7 +85,7 @@ const GalleryCard = ({
           {descriptionLines.map((line, index) => (
             <p
               key={index}
-              className="text-base text-white/80 leading-relaxed"
+              className={`text-base leading-relaxed transition-colors duration-800 ${descriptionColor}`}
             >
               {line}
             </p>
