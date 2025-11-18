@@ -151,7 +151,7 @@ const Header = () => {
         {/* Navigation */}
         <nav
           className={`rounded px-6 py-6 flex items-center gap-8 h-[70px] backdrop-blur-xl transition-colors duration-300 ${
-            isDarkBackground ? 'bg-black/30' : 'bg-white/30'
+            isDarkBackground ? 'bg-black/40' : 'bg-white/40'
           }`}
         >
           {navItems.map((item, index) => (

@@ -54,38 +54,28 @@ const LiquidChromeBackground = ({ children }) => {
             console.log('[LiquidChrome] Section middle in viewport (scrolling down), triggering fade out');
             hasTriggeredFadeOut = true;
             hasTriggeredFadeIn = false;
-            
+
             if (backgroundRef.current) {
               gsap.to(backgroundRef.current, {
                 opacity: 0,
                 duration: 0.8,
-                ease: 'power2.inOut',
-                onComplete: () => {
-                  console.log('[LiquidChrome] Fade out complete');
-                  setShow3DBackground(false);
-                }
+                ease: 'power2.inOut'
               });
             }
           }
-          
+
           if (!isMiddleInViewport && hasTriggeredFadeOut && !hasTriggeredFadeIn && rect.top > 0) {
             console.log('[LiquidChrome] Section middle left viewport (scrolling up), triggering fade in');
             hasTriggeredFadeIn = true;
             hasTriggeredFadeOut = false;
-            setShow3DBackground(true);
-            
-            setTimeout(() => {
-              if (backgroundRef.current) {
-                gsap.fromTo(backgroundRef.current,
-                  { opacity: 0 },
-                  {
-                    opacity: 1,
-                    duration: 0.8,
-                    ease: 'power2.inOut'
-                  }
-                );
-              }
-            }, 50);
+
+            if (backgroundRef.current) {
+              gsap.to(backgroundRef.current, {
+                opacity: 1,
+                duration: 0.8,
+                ease: 'power2.inOut'
+              });
+            }
           }
         });
       },
@@ -109,9 +99,12 @@ const LiquidChromeBackground = ({ children }) => {
             
             if (entry.isIntersecting && entry.intersectionRatio > 0) {
               console.log('[LiquidChrome] Contact in view, showing background');
-              setShow3DBackground(true);
               if (backgroundRef.current) {
-                gsap.set(backgroundRef.current, { opacity: 1 });
+                gsap.to(backgroundRef.current, {
+                  opacity: 1,
+                  duration: 0.8,
+                  ease: 'power2.inOut'
+                });
               }
             }
           });
@@ -135,23 +128,20 @@ const LiquidChromeBackground = ({ children }) => {
   
   return (
     <BackgroundContext.Provider value={{ show3DBackground }}>
-      {show3DBackground && (
-        <div
-          ref={backgroundRef}
-          className="fixed inset-0 z-0"
-          style={{ opacity: 1 }}
-        >
-          <LiquidChrome
-            baseColor={[0.3, 0.1, 0]}
-            speed={0.3}
-            amplitude={0.3}
-            frequencyX={2.2}
-            frequencyY={1.6}
-            interactive={true}
-            style={{ pointerEvents: 'auto' }}
-          />
-        </div>
-      )}
+      <div
+        ref={backgroundRef}
+        className="fixed inset-0 z-0"
+        style={{ opacity: 1 }}
+      >
+        <LiquidChrome
+          baseColor={[0.3, 0.1, 0]}
+          speed={0.3}
+          amplitude={0.3}
+          frequencyX={2.2}
+          frequencyY={1.6}
+          interactive={true}
+        />
+      </div>
       {children}
     </BackgroundContext.Provider>
   );
