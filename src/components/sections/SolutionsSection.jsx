@@ -10,12 +10,82 @@ import solution3 from '../../assets/images/solution-3.png'
 import solution4 from '../../assets/images/solution-4.png'
 import solution5 from '../../assets/images/solution-5.png'
 
+// 单个画廊卡片组件
+const GalleryCard = ({ image, title, description, isCenter, isActive }) => {
+  const titleRef = useRef();
+  const contentRef = useRef();
+
+  const { play, reset } = useTextReveal(titleRef, contentRef, {
+    titleDuration: 1,
+    contentDuration: 1,
+    contentStagger: 0.8,
+    motionBlur: true,
+    blurAmount: 8
+  });
+
+  // 当卡片激活时，触发动画
+  useEffect(() => {
+    if (isActive) {
+      reset();
+      setTimeout(() => play(), 100);
+    }
+  }, [isActive, play, reset]);
+
+  // 根据\n分割描述文本
+  const descriptionLines = description.split('\n').filter(line => line.trim());
+
+  return (
+    <div className="flex flex-col gap-4 h-full">
+      {/* 图片区域 */}
+      <div
+        className={`overflow-hidden rounded-lg flex-shrink-0 transition-all duration-500 ${
+          isCenter
+            ? 'aspect-square' // 中间: 1:1 正方形
+            : 'aspect-[1/2]'   // 两侧: 宽1:高2
+        }`}
+      >
+        <img
+          src={image}
+          alt={title}
+          className="w-full h-full object-cover"
+        />
+      </div>
+
+      {/* 文字描述区域 */}
+      <div className="flex flex-col gap-2">
+        {/* 标题 - 横向滑入 */}
+        <div className="overflow-hidden">
+          <h3
+            ref={titleRef}
+            className="text-lg font-bold text-white"
+          >
+            {title}
+          </h3>
+        </div>
+
+        {/* 内容 - 逐行贴上 */}
+        <div
+          ref={contentRef}
+          className="flex flex-col gap-1 overflow-hidden"
+        >
+          {descriptionLines.map((line, index) => (
+            <p
+              key={index}
+              className="text-xs text-white/80 leading-relaxed"
+            >
+              {line}
+            </p>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const SolutionsSection = () => {
   const { show3DBackground } = useBackground();
   const textColor = show3DBackground ? 'text-white' : 'text-bg-dark';
 
-  const titleRef = useRef();
-  const contentRef = useRef();
   const galleryRef = useRef();
   const buttonRef = useRef();
 
@@ -23,23 +93,37 @@ const SolutionsSection = () => {
   const [isHovering, setIsHovering] = useState(false);
   const [buttonType, setButtonType] = useState('next');
 
-  const images = [
-    { src: solution1, alt: 'Security Product 1' },
-    { src: solution2, alt: 'Security Product 2' },
-    { src: solution3, alt: 'Security Product 3' },
-    { src: solution4, alt: 'Security Product 4' },
-    { src: solution5, alt: 'Security Product 5' }
+  // 画廊数据 - 每张图片都有标题和描述
+  const galleryItems = [
+    {
+      src: solution1,
+      title: 'Anti-Counterfeit Tax Stamps',
+      description: 'Advanced security printing\nFiscal revenue protection\nMulti-layer anti-counterfeiting'
+    },
+    {
+      src: solution2,
+      title: 'Secure Documents',
+      description: 'High-security printing\nMicro-text elements\nTamper-evident design'
+    },
+    {
+      src: solution3,
+      title: 'Anti-Counterfeit ID Cards',
+      description: 'Biometric integration\nAdvanced materials\nUnique identification'
+    },
+    {
+      src: solution4,
+      title: 'Securities Printing',
+      description: 'Bank-grade security\nIntaglio technology\nComplex patterns'
+    },
+    {
+      src: solution5,
+      title: 'Instant Lottery Tickets',
+      description: 'Variable data printing\nScratch-off coating\nSecure random numbers'
+    }
   ];
 
-  const { play, reset } = useTextReveal(titleRef, contentRef, {
-    titleDuration: 1,
-    contentDuration: 3,
-    motionBlur: true,
-    blurAmount: 8
-  });
-
   const { slideTo, autoPlay, resetAutoPlay } = useGalleryNavigation(galleryRef, {
-    totalImages: images.length,
+    totalImages: galleryItems.length,
     currentIndex,
     onSlide: setCurrentIndex,
     autoPlayInterval: 5000
@@ -95,27 +179,6 @@ const SolutionsSection = () => {
   };
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            reset();
-            setTimeout(() => play(), 100);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    const section = document.querySelector('[data-section="solutions"]');
-    if (section) {
-      observer.observe(section);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     autoPlay();
   }, [autoPlay]);
 
@@ -143,70 +206,54 @@ const SolutionsSection = () => {
           </div>
 
           {/* Solutions Gallery */}
-          <div className="flex flex-col gap-8">
-            {/* Images Container - Gallery */}
+          <div
+            className="relative overflow-hidden cursor-none"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+            onMouseMove={handleMouseMove}
+            onClick={handleClick}
+          >
             <div
-              className="relative overflow-hidden cursor-none"
-              style={{ height: '476px' }}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              onMouseMove={handleMouseMove}
-              onClick={handleClick}
+              ref={galleryRef}
+              className="flex gap-7"
+              style={{ willChange: 'transform' }}
             >
-              <div
-                ref={galleryRef}
-                className="flex gap-7 h-full"
-                style={{ willChange: 'transform' }}
-              >
-                {images.map((image, index) => (
+              {galleryItems.map((item, index) => {
+                const isCenter = index === currentIndex;
+                return (
                   <div
                     key={index}
-                    className="gallery__item flex-none h-full"
+                    className="gallery__item flex-none"
                     style={{
                       width: 'calc((100% - 28px) / 5)',
                       willChange: 'transform'
                     }}
                   >
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      className="w-full h-full object-cover rounded-lg"
+                    <GalleryCard
+                      image={item.src}
+                      title={item.title}
+                      description={item.description}
+                      isCenter={isCenter}
+                      isActive={isCenter}
                     />
                   </div>
-                ))}
-              </div>
-
-              {/* Mouse Following Button */}
-              <div
-                ref={buttonRef}
-                className="absolute pointer-events-none flex items-center justify-center w-20 h-20 rounded-full bg-black text-white text-sm font-semibold select-none z-10"
-                style={{
-                  transform: 'scale(0)',
-                  marginLeft: '-40px',
-                  marginTop: '-40px',
-                  left: 0,
-                  top: 0
-                }}
-              >
-                {buttonType === 'prev' ? 'Prev' : 'Next'}
-              </div>
+                );
+              })}
             </div>
 
-            {/* Description Section */}
-            <div className="flex flex-col gap-5 px-0 lg:px-110 text-center lg:text-left">
-              <div className="overflow-hidden">
-                <h3
-                  ref={titleRef}
-                  className="font-helvetica text-xl sm:text-2xl font-normal leading-normal text-white"
-                >
-                  Security Printing Safeguards National Fiscal Revenue
-                </h3>
-              </div>
-              <div ref={contentRef} className="overflow-hidden">
-                <p className="font-helvetica text-xs leading-normal text-white">
-                  Leveraging our professional printing technology and anti-counterfeiting processes, we have developed a diversified product portfolio. This includes anti-counterfeit tax stamps, securities, confidential documents, anti-counterfeit ID cards, and instant lottery tickets—all featuring high security attributes and integrating multiple anti-counterfeiting technologies. Through advanced printing techniques and digital quality control, we ensure each printed item delivers both functionality and security.
-                </p>
-              </div>
+            {/* Mouse Following Button */}
+            <div
+              ref={buttonRef}
+              className="absolute pointer-events-none flex items-center justify-center w-20 h-20 rounded-full bg-black text-white text-sm font-semibold select-none z-10"
+              style={{
+                transform: 'scale(0)',
+                marginLeft: '-40px',
+                marginTop: '-40px',
+                left: 0,
+                top: 0
+              }}
+            >
+              {buttonType === 'prev' ? 'Prev' : 'Next'}
             </div>
           </div>
         </div>
