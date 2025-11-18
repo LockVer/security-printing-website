@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react'
 import { useBackground } from '../../contexts/BackgroundContext'
-import { useTextReveal, useGalleryNavigation } from '../../hooks/animations'
+import { useGalleryNavigation } from '../../hooks/animations'
 import gsap from 'gsap'
 import chevronRightWhite from '../../assets/images/chevron-right-white.svg'
 import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
@@ -13,29 +13,69 @@ import solution5 from '../../assets/images/solution-5.png'
 
 // 单个画廊卡片组件
 const GalleryCard = ({ image, title, description, isCenter, isActive, titleColor, descColor }) => {
-  const titleRef = useRef();
-  const contentRef = useRef();
+  const titleCharsRef = useRef([]);
+  const descriptionCharsRef = useRef([]);
   const prevActiveRef = useRef(false);
-
-  const { play, reset } = useTextReveal(titleRef, contentRef, {
-    titleDuration: 1,
-    contentDuration: 1,
-    contentStagger: 0.8,
-    motionBlur: true,
-    blurAmount: 8
-  });
-
-  // 只在 isActive 从 false 变为 true 时才触发动画
-  useEffect(() => {
-    if (isActive && !prevActiveRef.current) {
-      reset();
-      setTimeout(() => play(), 100);
-    }
-    prevActiveRef.current = isActive;
-  }, [isActive, play, reset]);
 
   // 根据\n分割描述文本
   const descriptionLines = description.split('\n').filter(line => line.trim());
+
+  // 将文本拆分成字符数组（包含空格）
+  const titleChars = title.split('');
+  const descriptionText = descriptionLines.join(' ');
+  const descriptionChars = descriptionText.split('');
+
+  useEffect(() => {
+    // 只在 isActive 从 false 变为 true 时才触发动画
+    if (isActive && !prevActiveRef.current) {
+      const tl = gsap.timeline();
+
+      // 标题动画：逐字符淡入 + 轻微上移
+      titleCharsRef.current.forEach((char, index) => {
+        if (char) {
+          gsap.set(char, {
+            opacity: 0,
+            y: 10
+          });
+
+          tl.to(char, {
+            opacity: 1,
+            y: 0,
+            duration: 0.3,
+            ease: 'power2.out'
+          }, index * 0.03); // 每个字符间隔30ms
+        }
+      });
+
+      // 描述动画：逐字符淡入 + 轻微上移
+      descriptionCharsRef.current.forEach((char, index) => {
+        if (char) {
+          gsap.set(char, {
+            opacity: 0,
+            y: 10
+          });
+
+          tl.to(char, {
+            opacity: 1,
+            y: 0,
+            duration: 0.3,
+            ease: 'power2.out'
+          }, 0.3 + index * 0.02); // 标题后300ms开始，每个字符间隔20ms
+        }
+      });
+    }
+
+    // 当离开中心时，重置状态
+    if (!isActive && prevActiveRef.current) {
+      [...titleCharsRef.current, ...descriptionCharsRef.current].forEach((char) => {
+        if (char) {
+          gsap.set(char, { opacity: 0, y: 0 });
+        }
+      });
+    }
+
+    prevActiveRef.current = isActive;
+  }, [isActive, title, descriptionText]);
 
   return (
     <div className="flex flex-col gap-4 h-full">
@@ -57,30 +97,47 @@ const GalleryCard = ({ image, title, description, isCenter, isActive, titleColor
       {/* 文字描述区域 - 只在中心位置显示 */}
       {isCenter && (
         <div className="flex flex-col gap-2">
-          {/* 标题 - 横向滑入 */}
-          <div className="overflow-hidden">
-            <h3
-              ref={titleRef}
-              className={`text-lg font-bold ${titleColor}`}
-            >
-              {title}
-            </h3>
-          </div>
-
-          {/* 内容 - 逐行贴上 */}
-          <div
-            ref={contentRef}
-            className="flex flex-col gap-1 overflow-hidden"
+          {/* 标题 - 逐字符显示 */}
+          <h3
+            className={`text-lg font-bold ${titleColor}`}
+            aria-label={title}
           >
-            {descriptionLines.map((line, index) => (
-              <p
+            {titleChars.map((char, index) => (
+              <span
                 key={index}
-                className={`text-xs ${descColor} leading-relaxed`}
+                ref={(el) => (titleCharsRef.current[index] = el)}
+                aria-hidden="true"
+                style={{
+                  position: 'relative',
+                  display: 'inline-block',
+                  opacity: 0
+                }}
               >
-                {line}
-              </p>
+                {char === ' ' ? '\u00A0' : char}
+              </span>
             ))}
-          </div>
+          </h3>
+
+          {/* 内容 - 逐字符显示 */}
+          <p
+            className={`text-xs ${descColor} leading-relaxed`}
+            aria-label={descriptionText}
+          >
+            {descriptionChars.map((char, index) => (
+              <span
+                key={index}
+                ref={(el) => (descriptionCharsRef.current[index] = el)}
+                aria-hidden="true"
+                style={{
+                  position: 'relative',
+                  display: 'inline-block',
+                  opacity: 0
+                }}
+              >
+                {char === ' ' ? '\u00A0' : char}
+              </span>
+            ))}
+          </p>
         </div>
       )}
     </div>

@@ -133,7 +133,7 @@ const Header = () => {
     { label: 'Products', href: '#' },
     { label: 'Tech & Design +', href: '#' },
     { label: 'Business', href: '#' },
-    { label: 'Contact', href: '#',active: true }
+    { label: 'Contact', href: '#', active: true }
   ];
   
   return (
