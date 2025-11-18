@@ -11,13 +11,27 @@ import ContactSection from './components/sections/ContactSection'
 function App() {
   return (
     <Layout>
-      <HeroSection />
-      <NewsSection />
-      <SolutionsSection />
-      <PartnersSection />
-      <ServicesSection />
-      <StandardSection />
-      <ContactSection />
+      <section data-section="hero">
+        <HeroSection />
+      </section>
+      <section data-section="news">
+        <NewsSection />
+      </section>
+      <section data-section="solutions">
+        <SolutionsSection />
+      </section>
+      <section data-section="partners">
+        <PartnersSection />
+      </section>
+      <section data-section="services">
+        <ServicesSection />
+      </section>
+      <section data-section="standard">
+        <StandardSection />
+      </section>
+      <section data-section="contact">
+        <ContactSection />
+      </section>
     </Layout>
   )
 }

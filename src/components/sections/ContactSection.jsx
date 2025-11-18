@@ -1,9 +1,20 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import externalLinkWhite from '../../assets/images/external-link-white.svg'
+import { useSlotMachineFlip } from '../../hooks/animations'
 
 const ContactSection = () => {
+  const whiteTextRef = useRef();
+  const orangeTextRef = useRef();
+  
+  const { play, reverse } = useSlotMachineFlip(
+    { white: whiteTextRef, orange: orangeTextRef },
+    {
+      duration: 0.3,
+      ease: 'none'
+    }
+  );
   return (
-    <section className="bg-primary-red text-white relative">
+    <section className=" text-white relative">
       <div className="px-4 sm:px-8 lg:px-18 py-32 min-h-screen flex flex-col items-center justify-center">
         {/* Content Container */}
         <div className="flex flex-col items-center justify-center gap-12 text-center">
@@ -14,10 +25,27 @@ const ContactSection = () => {
           
           {/* Inquiries Button */}
           <div 
-            className="inline-flex items-center justify-between px-5 py-3 rounded w-87 h-14 cursor-pointer hover:opacity-80 transition-opacity"
+            className="inline-flex items-center justify-between px-5 py-3 rounded w-87 h-14 cursor-pointer transition-opacity"
             style={{ backgroundColor: 'rgba(241, 241, 243, 0.2)' }}
+            onMouseEnter={play}
+            onMouseLeave={reverse}
           >
-            <span className="font-helvetica text-lg sm:text-xl lg:text-2xl text-white">Inquiries</span>
+            <div className="relative inline-block overflow-hidden" style={{ height: '2rem', lineHeight: '2rem' }}>
+              <span 
+                ref={whiteTextRef}
+                className="block font-helvetica text-2xl text-white whitespace-nowrap"
+                style={{ lineHeight: '2rem' }}
+              >
+                Inquiries
+              </span>
+              <span 
+                ref={orangeTextRef}
+                className="block font-helvetica text-2xl whitespace-nowrap absolute left-0"
+                style={{ color: '#FF6B35', top: '2rem', lineHeight: '2rem' }}
+              >
+                Inquiries
+              </span>
+            </div>
             <img 
               src={externalLinkWhite} 
               alt="External Link" 

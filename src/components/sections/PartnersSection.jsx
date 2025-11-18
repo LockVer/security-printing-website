@@ -1,27 +1,27 @@
-import React from 'react'
+import React, { useState } from 'react'
 import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
+import AnimatedButton from '../common/AnimatedButton'
+import ParticleCircle from '../common/ParticleCircle'
 
 const PartnersSection = () => {
+  const [activeIndex, setActiveIndex] = useState(0) // 默认第一个圆是活跃状态
+
   const businessPrinciples = [
     {
       title: "Manufactured & supplied",
-      color: "text-accent-orange",
-      size: "large"
+      size: "medium",
     },
     {
       title: "Local factory",
-      color: "text-black",
-      size: "medium"
+      size: "medium",
     },
     {
-      title: "Technical Support", 
-      color: "text-black",
-      size: "medium"
+      title: "Technical Support",
+      size: "medium",
     },
     {
       title: "Customization",
-      color: "text-black", 
-      size: "medium"
+      size: "medium",
     }
   ]
 
@@ -39,14 +39,13 @@ const PartnersSection = () => {
               </h2>
               
               {/* Business Button */}
-              <div className="inline-flex items-center justify-between px-5 py-4 rounded-full w-45 h-11 bg-white cursor-pointer hover:opacity-80 transition-opacity">
-                <span className="font-helvetica text-base text-black">Business</span>
-                <img 
-                  src={chevronRightBlack} 
-                  alt="Arrow Right" 
-                  className="w-4 h-4"
-                />
-              </div>
+              <AnimatedButton
+                icon={chevronRightBlack}
+                textColor="black"
+                className="bg-white"
+              >
+                Business
+              </AnimatedButton>
             </div>
             
             {/* Right Side - Description */}
@@ -59,31 +58,31 @@ const PartnersSection = () => {
           
           {/* Bottom Section - Business Circles and Benefits */}
           <div className="flex flex-col gap-8">
-            {/* Business Circles */}
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-0 lg:-space-x-3 overflow-x-auto">
+            {/* Business Circles with Particle Effect */}
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-0 lg:-space-x-12 py-8">
               {businessPrinciples.map((principle, index) => (
-                <div 
+                <ParticleCircle
                   key={index}
-                  className={`
-                    flex items-center justify-center border border-black rounded-full shrink-0
-                    ${principle.size === 'large' ? 'w-64 h-64 lg:w-65 lg:h-65' : 'w-52 h-52 lg:w-52 lg:h-52'}
-                    px-6 py-6
-                  `}
-                >
-                  <p className={`
-                    font-helvetica text-lg sm:text-xl lg:text-2xl leading-normal text-center max-w-38
-                    ${principle.color}
-                  `}>
-                    {principle.title}
-                  </p>
-                </div>
+                  title={principle.title}
+                  size={principle.size}
+                  highlight={index === activeIndex}
+                  onMouseEnter={() => setActiveIndex(index)}
+                />
               ))}
             </div>
             
             {/* Benefits Bar */}
             <div className="flex justify-center">
-              <div className="bg-gray-300 rounded px-6 py-4 max-w-4xl">
-                <p className="font-helvetica text-sm leading-normal text-black text-center">
+              <div
+                className="bg-gray-300 rounded-3xl px-16 py-8"
+                style={{
+                  transform: activeIndex === 0 ? 'translateY(0)' : 'translateY(50px)',
+                  opacity: activeIndex === 0 ? 1 : 0,
+                  transition: 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease',
+                  pointerEvents: activeIndex === 0 ? 'auto' : 'none'
+                }}
+              >
+                <p className="font-helvetica text-xl lg:text-2xl xl:text-3xl leading-relaxed text-black text-center whitespace-nowrap">
                   High efficiency/Strategic reserves/Government centralized procurement/Stable supply/Low risk
                 </p>
               </div>

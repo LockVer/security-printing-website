@@ -1,8 +1,11 @@
 import React from 'react'
-import lineDivider from '../../assets/images/line-divider.svg'
+import { useBackground } from '../../contexts/BackgroundContext'
 import chevronRightWhite from '../../assets/images/chevron-right-white.svg'
+import AnimatedButton from '../common/AnimatedButton'
 
 const NewsSection = () => {
+  const { show3DBackground } = useBackground();
+  const textColor = show3DBackground ? 'text-white' : 'text-bg-dark';
   // 新闻数据
   const newsItems = [
     {
@@ -38,16 +41,10 @@ const NewsSection = () => {
   ]
 
   return (
-    <section className="bg-primary-red text-white">
+    <section className={`transition-colors duration-800 ${textColor}`}>
       <div className="px-4 sm:px-8 lg:px-18 pt-20 pb-45">
         {/* Top Divider Line */}
-        <div className="w-full h-px mb-0">
-          <img 
-            src={lineDivider} 
-            alt="Divider Line" 
-            className="w-full h-full object-cover"
-          />
-        </div>
+        <div className="w-full mb-16" style={{ height: '0.3px', backgroundColor: '#b0b0b0' }}></div>
         
         {/* Content Container */}
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 lg:gap-0">
@@ -58,43 +55,56 @@ const NewsSection = () => {
             </h2>
             
             {/* News Button */}
-            <div 
-              className="inline-flex items-center justify-between px-5 py-4 rounded-full w-45 h-11 cursor-pointer hover:opacity-80 transition-opacity"
+            <AnimatedButton
+              icon={chevronRightWhite}
+              textColor="white"
               style={{ backgroundColor: 'rgba(161, 161, 161, 0.2)' }}
             >
-              <span className="font-helvetica text-base text-white">News</span>
-              <img 
-                src={chevronRightWhite} 
-                alt="Arrow Right" 
-                className="w-4 h-4"
-              />
-            </div>
+              News
+            </AnimatedButton>
           </div>
           
           {/* Right Side - News List */}
           <div className="flex flex-col gap-5 lg:w-229 lg:max-w-229">
             {newsItems.map((item, index) => (
-              <div 
+              <a
                 key={index}
-                className="flex gap-6 items-start border-b border-text-gray pb-10 last:border-b-0"
+                href="#"
+                className="flex gap-6 items-start border-b pb-10 last:border-b-0 cursor-pointer"
+                style={{ '--dot-delay': `${index * 0.1}s`, borderBottomColor: '#d1d1d1', borderBottomWidth: '0.3px' }}
               >
                 {/* Date */}
                 <div className="w-20 sm:w-21 shrink-0">
-                  <p className="font-helvetica text-base text-white leading-normal">
+                  <p className="font-helvetica text-base leading-normal">
                     {item.date}
                   </p>
                 </div>
                 
                 {/* Content */}
                 <div className="flex-1 flex flex-col gap-4">
-                  <h3 className="font-helvetica text-base text-white leading-normal">
-                    {item.title}
+                  <h3 className="font-helvetica text-base leading-normal relative overflow-hidden group/title cursor-pointer inline-block w-fit">
+                    <span className="relative z-10 group-hover/title:text-black transition-colors duration-300">{item.title}</span>
+                    <span 
+                      className="absolute left-0 top-0 h-full bg-white w-0 group-hover/title:w-full transition-all duration-300 ease-out"
+                      style={{ zIndex: -1 }}
+                    ></span>
                   </h3>
-                  <p className="font-helvetica text-xs text-white leading-normal">
+                  <p className="font-helvetica text-xs leading-normal opacity-80">
                     {item.category}
                   </p>
                 </div>
-              </div>
+                
+                {/* Orange Dot */}
+                <span 
+                  className="news-list-dot shrink-0 w-2 h-2 rounded-full mt-2"
+                  style={{ 
+                    backgroundColor: 'rgb(239, 104, 34)',
+                    animation: 'pulse-dot 1s ease-in-out infinite',
+                    animationDelay: 'var(--dot-delay, 0s)'
+                  }}
+                  aria-hidden="true"
+                ></span>
+              </a>
             ))}
           </div>
         </div>
