@@ -14,21 +14,24 @@ const FooterNavItem = ({ children, className = '' }) => {
   );
 
   return (
-    <li className={className} style={{ lineHeight: 'normal' }}>
+    <li className={className}>
       <div
         className="relative overflow-hidden cursor-pointer"
         onMouseEnter={play}
         onMouseLeave={reverse}
         style={{
+          transform: 'translate3d(0, 0, 0)',
           willChange: 'transform',
           backfaceVisibility: 'hidden',
-          WebkitFontSmoothing: 'antialiased'
+          WebkitFontSmoothing: 'antialiased',
+          contain: 'layout style paint'
         }}
       >
         <span
           ref={whiteTextRef}
           className="block whitespace-nowrap"
           style={{
+            transform: 'translate3d(0, 0, 0)',
             willChange: 'transform',
             backfaceVisibility: 'hidden'
           }}
@@ -40,6 +43,7 @@ const FooterNavItem = ({ children, className = '' }) => {
           className="block whitespace-nowrap absolute left-0 top-full"
           style={{
             color: '#FF6B35',
+            transform: 'translate3d(0, 0, 0)',
             willChange: 'transform',
             backfaceVisibility: 'hidden'
           }}
@@ -78,7 +82,7 @@ const Footer = () => {
                       <FooterNavItem>Tech & Design</FooterNavItem>
                     </ul>
                   </div>
-                  <div className="w-19">
+                  <div className="w-20">
                     <ul className="text-white font-helvetica text-lg font-bold space-y-5">
                       <FooterNavItem>Business</FooterNavItem>
                       <FooterNavItem>Contact</FooterNavItem>
