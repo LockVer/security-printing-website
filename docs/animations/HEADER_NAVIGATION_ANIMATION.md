@@ -16,7 +16,7 @@ Header包含三个主要动效：
 
 1. **导航项老虎机翻转**（可复用Hook） - 鼠标悬停交互
 2. **Header入场下滑**（可复用Hook） - 页面加载时
-3. **滚动时淡出行为**（全局实现） - Footer出现时淡出
+3. **滚动时上滑离开**（全局实现） - Footer出现时向上滑出
 
 ---
 
@@ -481,15 +481,15 @@ export default Header;
 
 ---
 
-## 🎨 动效3: 滚动时淡出行为
+## 🎨 动效3: 滚动时上滑离开
 
 ### 用户观察描述
-> "滚动页面时Header一直固定在顶部可见，直到Footer（版权信息）出现时，Header开始淡出消失。向上滚动时，Footer离开视口，Header重新淡入显示。"
+> "滚动页面时Header一直固定在顶部可见，直到Footer（版权信息）出现时，Header向上滑出屏幕（与入场方向相反）。向上滚动时，Footer离开视口，Header向下滑回原位。"
 
 ### 动效目的
 - **功能目的**: 避免Header遮挡Footer内容，提供更好的页面浏览体验
 - **用户体验**: 页面底部有完整的视觉空间
-- **情感传达**: 流畅自然的交互感受
+- **情感传达**: 对称的进出动画，流畅自然的交互感受
 
 ### 时序控制
 ```javascript
@@ -497,7 +497,7 @@ export default Header;
   // Footer进入视口
   footerEnter: {
     触发: "Footer刚开始出现",
-    效果: "Header淡出",
+    效果: "Header向上滑出（y: 0 → y: -100%）",
     时长: "0.5s",
     缓动: "power2.out"
   },
@@ -505,7 +505,7 @@ export default Header;
   // Footer离开视口（向上滚动）
   footerLeave: {
     触发: "Footer离开视口",
-    效果: "Header淡入",
+    效果: "Header向下滑回（y: -100% → y: 0）",
     时长: "0.5s",
     缓动: "power2.out"
   }
@@ -546,7 +546,7 @@ const Header = () => {
     opacity: true
   });
   
-  // 动效3: 滚动时淡出行为（全局实现）
+  // 动效3: 滚动时上滑离开（全局实现）
   useEffect(() => {
     const footer = document.querySelector('footer'); // 或使用特定的选择器
     if (!footer || !headerRef.current) return;
@@ -556,16 +556,16 @@ const Header = () => {
       (entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            // Footer进入视口 → Header淡出
+            // Footer进入视口 → Header向上滑出
             gsap.to(headerRef.current, {
-              opacity: 0,
+              y: '-100%',
               duration: 0.5,
               ease: 'power2.out'
             });
           } else {
-            // Footer离开视口 → Header淡入
+            // Footer离开视口 → Header向下滑回
             gsap.to(headerRef.current, {
-              opacity: 1,
+              y: 0,
               duration: 0.5,
               ease: 'power2.out'
             });
@@ -626,10 +626,10 @@ export default Header;
 
 ### 优化版本（更精确控制）
 
-如果需要更平滑的渐变效果（根据Footer可见程度调整Header透明度）：
+如果需要更平滑的渐进式滑出效果（根据Footer可见程度调整Header位置）：
 
 ```jsx
-// 滚动时淡出行为 - 渐进式版本
+// 滚动时上滑离开 - 渐进式版本
 useEffect(() => {
   const footer = document.querySelector('footer');
   if (!footer || !headerRef.current) return;
@@ -637,12 +637,13 @@ useEffect(() => {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach(entry => {
-        // 根据Footer的可见比例计算Header透明度
+        // 根据Footer的可见比例计算Header滑出距离
         // intersectionRatio: 0 (完全不可见) → 1 (完全可见)
-        const opacity = 1 - entry.intersectionRatio;
+        // y: 0 (正常位置) → -100% (完全滑出)
+        const yPosition = -100 * entry.intersectionRatio;
         
         gsap.to(headerRef.current, {
-          opacity: opacity,
+          y: `${yPosition}%`,
           duration: 0.3,
           ease: 'none' // 跟随滚动，不需要缓动
         });
@@ -670,7 +671,7 @@ useEffect(() => {
   // 触发阈值
   threshold: 0,  // Footer刚出现就触发（推荐）
   // 或
-  threshold: [0, 0.25, 0.5, 0.75, 1],  // 渐进式淡出
+  threshold: [0, 0.25, 0.5, 0.75, 1],  // 渐进式滑出
   
   // 根边距（提前/延后触发）
   rootMargin: '0px',        // 默认：Footer刚进入视口
@@ -680,7 +681,7 @@ useEffect(() => {
 
 // GSAP动画配置
 {
-  opacity: 0,        // 目标透明度
+  y: '-100%',        // 向上滑出距离（与入场相反）
   duration: 0.5,     // 动画时长
   ease: 'power2.out' // 缓动函数
 }
@@ -693,7 +694,7 @@ useEffect(() => {
 ### 关注点分离
 - ✅ `useSlotMachineFlip` Hook不关心DOM结构
 - ✅ `useSlideIn` Hook不关心DOM结构
-- ✅ 滚动淡出行为直接在Header组件实现（特定业务逻辑）
+- ✅ 滚动上滑离开行为直接在Header组件实现（特定业务逻辑）
 - ✅ 静态样式完全由CSS控制
 - ✅ 动画行为完全由GSAP控制
 
@@ -704,7 +705,8 @@ useEffect(() => {
 - ✅ `useSlideIn` - 可用于各种滑入场景
 
 **特定实现**:
-- 🎯 滚动淡出行为 - Header特定的全局交互
+- 🎯 滚动上滑离开行为 - Header特定的全局交互
+- 与入场动画方向对称（入场下滑，离开上滑）
 - 不需要抽象成Hook
 - 直接在组件中实现更清晰
 
@@ -741,8 +743,9 @@ useEffect(() => {
 - [ ] 选中项显示橙色背景且不响应悬停
 - [ ] Header 延迟1s后从屏幕外下滑进入 (0.6s)
 - [ ] Header 入场有淡入效果
-- [ ] 滚动到Footer时Header正确淡出
-- [ ] 向上滚动Footer离开时Header正确淡入
+- [ ] 滚动到Footer时Header向上滑出屏幕
+- [ ] 向上滚动Footer离开时Header向下滑回原位
+- [ ] 进出动画方向对称（下滑入场 vs 上滑离开）
 
 ### 性能验收
 - [ ] 动画流畅度保持 60fps
