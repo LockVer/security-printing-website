@@ -19,7 +19,7 @@ const Footer = () => {
                 </div>
                 <div className="flex gap-9">
                   <div className="w-33">
-                    <ul className="text-white font-helvetica text-lg space-y-5">
+                    <ul className="text-white font-helvetica text-lg font-bold space-y-5">
                       <li>Top</li>
                       <li>Solutions</li>
                       <li>News</li>
@@ -28,7 +28,7 @@ const Footer = () => {
                     </ul>
                   </div>
                   <div className="w-19">
-                    <ul className="text-white font-helvetica text-lg space-y-5">
+                    <ul className="text-white font-helvetica text-lg font-bold space-y-5">
                       <li>Business</li>
                       <li>Contact</li>
                     </ul>
