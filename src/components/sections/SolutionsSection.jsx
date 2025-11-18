@@ -14,6 +14,7 @@ import solution5 from '../../assets/images/solution-5.png'
 const GalleryCard = ({ image, title, description, isCenter, isActive }) => {
   const titleRef = useRef();
   const contentRef = useRef();
+  const prevActiveRef = useRef(false);
 
   const { play, reset } = useTextReveal(titleRef, contentRef, {
     titleDuration: 1,
@@ -23,12 +24,13 @@ const GalleryCard = ({ image, title, description, isCenter, isActive }) => {
     blurAmount: 8
   });
 
-  // 当卡片激活时，触发动画
+  // 只在 isActive 从 false 变为 true 时才触发动画
   useEffect(() => {
-    if (isActive) {
+    if (isActive && !prevActiveRef.current) {
       reset();
       setTimeout(() => play(), 100);
     }
+    prevActiveRef.current = isActive;
   }, [isActive, play, reset]);
 
   // 根据\n分割描述文本
@@ -89,12 +91,8 @@ const SolutionsSection = () => {
   const galleryRef = useRef();
   const buttonRef = useRef();
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isHovering, setIsHovering] = useState(false);
-  const [buttonType, setButtonType] = useState('next');
-
-  // 画廊数据 - 每张图片都有标题和描述
-  const galleryItems = [
+  // 原始画廊数据
+  const originalItems = [
     {
       src: solution1,
       title: 'Anti-Counterfeit Tax Stamps',
@@ -122,8 +120,18 @@ const SolutionsSection = () => {
     }
   ];
 
+  // 克隆多张实现无缝循环（克隆整个原始数组以填充可见区域）
+  // 结构：[...原始数据, ...原始数据, ...原始数据]
+  const galleryItems = [...originalItems, ...originalItems, ...originalItems];
+
+  // 初始索引为中间组的第一张（5）
+  const [currentIndex, setCurrentIndex] = useState(originalItems.length);
+  const [isHovering, setIsHovering] = useState(false);
+  const [buttonType, setButtonType] = useState('next');
+
   const { slideTo, autoPlay, stopAutoPlay, resetAutoPlay } = useGalleryNavigation(galleryRef, {
     totalImages: galleryItems.length,
+    realTotal: originalItems.length,
     currentIndex,
     onSlide: setCurrentIndex,
     autoPlayInterval: 5000
@@ -224,7 +232,7 @@ const SolutionsSection = () => {
                 const isCenter = index === currentIndex;
                 return (
                   <div
-                    key={index}
+                    key={`gallery-${index}`}
                     className="gallery__item flex-none"
                     style={{
                       width: 'calc((100% - 28px) / 5)',
