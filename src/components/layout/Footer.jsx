@@ -1,4 +1,55 @@
-import React from 'react'
+import React, { useRef } from 'react'
+import { useSlotMachineFlip } from '../../hooks/animations'
+
+// 带 slot machine flip 动效的列表项组件
+const FooterNavItem = ({ children, className = '' }) => {
+  const whiteTextRef = useRef();
+  const orangeTextRef = useRef();
+
+  const { play, reverse } = useSlotMachineFlip(
+    { white: whiteTextRef, orange: orangeTextRef },
+    {
+      duration: 0.3
+    }
+  );
+
+  return (
+    <li className={className} style={{ lineHeight: 'normal' }}>
+      <div
+        className="relative overflow-hidden cursor-pointer"
+        onMouseEnter={play}
+        onMouseLeave={reverse}
+        style={{
+          willChange: 'transform',
+          backfaceVisibility: 'hidden',
+          WebkitFontSmoothing: 'antialiased'
+        }}
+      >
+        <span
+          ref={whiteTextRef}
+          className="block whitespace-nowrap"
+          style={{
+            willChange: 'transform',
+            backfaceVisibility: 'hidden'
+          }}
+        >
+          {children}
+        </span>
+        <span
+          ref={orangeTextRef}
+          className="block whitespace-nowrap absolute left-0 top-full"
+          style={{
+            color: '#FF6B35',
+            willChange: 'transform',
+            backfaceVisibility: 'hidden'
+          }}
+        >
+          {children}
+        </span>
+      </div>
+    </li>
+  );
+};
 
 const Footer = () => {
   return (
@@ -20,17 +71,17 @@ const Footer = () => {
                 <div className="flex gap-9">
                   <div className="w-33">
                     <ul className="text-white font-helvetica text-lg font-bold space-y-5">
-                      <li>Top</li>
-                      <li>Solutions</li>
-                      <li>News</li>
-                      <li>Products</li>
-                      <li>Tech & Design</li>
+                      <FooterNavItem>Top</FooterNavItem>
+                      <FooterNavItem>Solutions</FooterNavItem>
+                      <FooterNavItem>News</FooterNavItem>
+                      <FooterNavItem>Products</FooterNavItem>
+                      <FooterNavItem>Tech & Design</FooterNavItem>
                     </ul>
                   </div>
                   <div className="w-19">
                     <ul className="text-white font-helvetica text-lg font-bold space-y-5">
-                      <li>Business</li>
-                      <li>Contact</li>
+                      <FooterNavItem>Business</FooterNavItem>
+                      <FooterNavItem>Contact</FooterNavItem>
                     </ul>
                   </div>
                 </div>
@@ -43,10 +94,10 @@ const Footer = () => {
                     <h3 className="text-silver font-helvetica text-xs">Legal</h3>
                   </div>
                   <ul className="text-white font-helvetica text-xs space-y-4">
-                    <li className="drop-shadow-sm">Top</li>
-                    <li className="drop-shadow-sm">Company</li>
-                    <li className="drop-shadow-sm">News</li>
-                    <li className="drop-shadow-sm">Products</li>
+                    <FooterNavItem className="drop-shadow-sm">Top</FooterNavItem>
+                    <FooterNavItem className="drop-shadow-sm">Company</FooterNavItem>
+                    <FooterNavItem className="drop-shadow-sm">News</FooterNavItem>
+                    <FooterNavItem className="drop-shadow-sm">Products</FooterNavItem>
                   </ul>
                 </div>
                 
@@ -55,8 +106,8 @@ const Footer = () => {
                     <h3 className="text-silver font-helvetica text-xs">Social Media</h3>
                   </div>
                   <ul className="text-white font-helvetica text-xs space-y-4">
-                    <li>Top</li>
-                    <li>Company</li>
+                    <FooterNavItem>Top</FooterNavItem>
+                    <FooterNavItem>Company</FooterNavItem>
                   </ul>
                 </div>
               </div>
