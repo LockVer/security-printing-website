@@ -122,7 +122,7 @@ const SolutionsSection = () => {
     }
   ];
 
-  const { slideTo, autoPlay, resetAutoPlay } = useGalleryNavigation(galleryRef, {
+  const { slideTo, autoPlay, stopAutoPlay, resetAutoPlay } = useGalleryNavigation(galleryRef, {
     totalImages: galleryItems.length,
     currentIndex,
     onSlide: setCurrentIndex,
@@ -131,6 +131,7 @@ const SolutionsSection = () => {
 
   const handleMouseEnter = () => {
     setIsHovering(true);
+    stopAutoPlay(); // 鼠标进入时暂停自动播放
     if (buttonRef.current) {
       gsap.to(buttonRef.current, {
         scale: 1,
@@ -142,6 +143,7 @@ const SolutionsSection = () => {
 
   const handleMouseLeave = () => {
     setIsHovering(false);
+    resetAutoPlay(); // 鼠标离开时恢复自动播放
     if (buttonRef.current) {
       gsap.to(buttonRef.current, {
         scale: 0,
@@ -175,7 +177,7 @@ const SolutionsSection = () => {
     } else {
       slideTo(currentIndex + 1);
     }
-    resetAutoPlay();
+    // 自动播放已在 mouseEnter 时停止，mouseLeave 时恢复
   };
 
   useEffect(() => {
