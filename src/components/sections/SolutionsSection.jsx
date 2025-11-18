@@ -54,33 +54,35 @@ const GalleryCard = ({ image, title, description, isCenter, isActive, titleColor
         />
       </div>
 
-      {/* 文字描述区域 */}
-      <div className="flex flex-col gap-2">
-        {/* 标题 - 横向滑入 */}
-        <div className="overflow-hidden">
-          <h3
-            ref={titleRef}
-            className={`text-lg font-bold ${titleColor}`}
-          >
-            {title}
-          </h3>
-        </div>
-
-        {/* 内容 - 逐行贴上 */}
-        <div
-          ref={contentRef}
-          className="flex flex-col gap-1 overflow-hidden"
-        >
-          {descriptionLines.map((line, index) => (
-            <p
-              key={index}
-              className={`text-xs ${descColor} leading-relaxed`}
+      {/* 文字描述区域 - 只在中心位置显示 */}
+      {isCenter && (
+        <div className="flex flex-col gap-2">
+          {/* 标题 - 横向滑入 */}
+          <div className="overflow-hidden">
+            <h3
+              ref={titleRef}
+              className={`text-lg font-bold ${titleColor}`}
             >
-              {line}
-            </p>
-          ))}
+              {title}
+            </h3>
+          </div>
+
+          {/* 内容 - 逐行贴上 */}
+          <div
+            ref={contentRef}
+            className="flex flex-col gap-1 overflow-hidden"
+          >
+            {descriptionLines.map((line, index) => (
+              <p
+                key={index}
+                className={`text-xs ${descColor} leading-relaxed`}
+              >
+                {line}
+              </p>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
@@ -199,35 +201,35 @@ const SolutionsSection = () => {
 
   return (
     <section data-section="solutions" className={`transition-colors duration-800 ${textColor}`}>
-      <div className="px-4 sm:px-8 lg:px-18 pt-12 pb-45">
-        {/* Content Container */}
-        <div className="flex flex-col gap-12">
-          {/* Top Section - Title and Solutions Button */}
-          <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 lg:gap-0">
-            <div className="flex flex-col gap-8 lg:gap-9">
-              <h2 className="font-helvetica text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-normal">
-                What can we do?
-              </h2>
+      {/* Top Section - Title and Solutions Button */}
+      <div className="px-4 sm:px-8 lg:px-18 pt-12 pb-12">
+        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 lg:gap-0">
+          <div className="flex flex-col gap-8 lg:gap-9">
+            <h2 className="font-helvetica text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-normal">
+              What can we do?
+            </h2>
 
-              {/* Solutions Button */}
-              <AnimatedButton
-                icon={buttonIcon}
-                textColor={buttonTextColor}
-                style={{ backgroundColor: 'rgba(161, 161, 161, 0.2)' }}
-              >
-                Solutions
-              </AnimatedButton>
-            </div>
+            {/* Solutions Button */}
+            <AnimatedButton
+              icon={buttonIcon}
+              textColor={buttonTextColor}
+              style={{ backgroundColor: 'rgba(161, 161, 161, 0.2)' }}
+            >
+              Solutions
+            </AnimatedButton>
           </div>
+        </div>
+      </div>
 
-          {/* Solutions Gallery */}
-          <div
-            className="relative overflow-hidden cursor-none"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            onMouseMove={handleMouseMove}
-            onClick={handleClick}
-          >
+      {/* Solutions Gallery - Full Width */}
+      <div className="pb-45">
+        <div
+          className="relative overflow-hidden cursor-none"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          onMouseMove={handleMouseMove}
+          onClick={handleClick}
+        >
             <div
               ref={galleryRef}
               className="flex gap-4"
@@ -284,7 +286,6 @@ const SolutionsSection = () => {
             </div>
           </div>
         </div>
-      </div>
     </section>
   )
 }
