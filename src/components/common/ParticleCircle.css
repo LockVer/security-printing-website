@@ -1,0 +1,31 @@
+/* 粒子圆圈浮动动画 - 只负责上下浮动 */
+@keyframes floatAnimation {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.particle-circle-float {
+  animation: floatAnimation 3s ease-in-out infinite;
+}
+
+/* 为每个圆圈添加不同的延迟,创造错落有致的浮动效果 */
+.particle-circle-float:nth-child(1) {
+  animation-delay: 0s;
+}
+
+
+.particle-circle-float:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.particle-circle-float:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.particle-circle-float:nth-child(4) {
+  animation-delay: 0.6s;
+}
