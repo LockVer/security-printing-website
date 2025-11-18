@@ -37,32 +37,15 @@ export const useGalleryNavigation = (
     isAnimatingRef.current = true;
 
     const itemWidth = getItemWidth();
-    const items = galleryRef.current.querySelectorAll('.gallery__item');
 
-    // 创建时间线
-    const tl = gsap.timeline();
+    // 提前更新索引，让图片比例开始变化（CSS transition会处理）
+    onSlide(targetIndex);
 
-    // 阶段1: 当前可见图片缩小（积压效果）
-    tl.to(items, {
-      scale: 0.9,
-      duration: 0.8,
-      ease: 'power2.in',
-      stagger: 0.05
-    });
-
-    // 阶段2: 画廊滚动
-    tl.to(galleryRef.current, {
+    // 创建滚动动画（不再有缩小放大效果）
+    gsap.to(galleryRef.current, {
       x: -targetIndex * itemWidth,
       duration: 1.5,
-      ease: 'power3.out'
-    }, '-=0.4');
-
-    // 阶段3: 图片恢复原大小
-    tl.to(items, {
-      scale: 1,
-      duration: 0.8,
-      ease: 'power2.out',
-      stagger: 0.05,
+      ease: 'power3.out',
       onComplete: () => {
         // 无缝循环：到达边界后瞬间跳转到中间组
         if (realTotal) {
@@ -71,27 +54,25 @@ export const useGalleryNavigation = (
             // 在第一组，跳到中间组
             requestAnimationFrame(() => {
               gsap.set(galleryRef.current, { x: -(targetIndex + realTotal) * itemWidth });
-              isAnimatingRef.current = false;
               onSlide(targetIndex + realTotal);
+              isAnimatingRef.current = false;
             });
           } else if (targetIndex >= realTotal * 2) {
             // 在第三组，跳到中间组
             requestAnimationFrame(() => {
               gsap.set(galleryRef.current, { x: -(targetIndex - realTotal) * itemWidth });
-              isAnimatingRef.current = false;
               onSlide(targetIndex - realTotal);
+              isAnimatingRef.current = false;
             });
           } else {
-            // 在中间组，正常更新
+            // 在中间组，正常结束
             isAnimatingRef.current = false;
-            onSlide(targetIndex);
           }
         } else {
           isAnimatingRef.current = false;
-          onSlide(targetIndex);
         }
       }
-    }, '-=0.6');
+    });
 
   }, [totalImages, realTotal, getItemWidth, onSlide]);
 

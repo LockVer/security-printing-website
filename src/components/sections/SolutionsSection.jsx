@@ -3,6 +3,7 @@ import { useBackground } from '../../contexts/BackgroundContext'
 import { useTextReveal, useGalleryNavigation } from '../../hooks/animations'
 import gsap from 'gsap'
 import chevronRightWhite from '../../assets/images/chevron-right-white.svg'
+import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
 import AnimatedButton from '../common/AnimatedButton'
 import solution1 from '../../assets/images/solution-1.png'
 import solution2 from '../../assets/images/solution-2.png'
@@ -11,7 +12,7 @@ import solution4 from '../../assets/images/solution-4.png'
 import solution5 from '../../assets/images/solution-5.png'
 
 // 单个画廊卡片组件
-const GalleryCard = ({ image, title, description, isCenter, isActive }) => {
+const GalleryCard = ({ image, title, description, isCenter, isActive, titleColor, descColor }) => {
   const titleRef = useRef();
   const contentRef = useRef();
   const prevActiveRef = useRef(false);
@@ -40,7 +41,7 @@ const GalleryCard = ({ image, title, description, isCenter, isActive }) => {
     <div className="flex flex-col gap-4 h-full">
       {/* 图片区域 */}
       <div
-        className={`overflow-hidden rounded-lg flex-shrink-0 transition-all duration-500 ${
+        className={`overflow-hidden rounded-lg flex-shrink-0 transition-all duration-[1500ms] ease-out ${
           isCenter
             ? 'aspect-square' // 中间: 1:1 正方形
             : 'aspect-[1/2]'   // 两侧: 宽1:高2
@@ -59,7 +60,7 @@ const GalleryCard = ({ image, title, description, isCenter, isActive }) => {
         <div className="overflow-hidden">
           <h3
             ref={titleRef}
-            className="text-lg font-bold text-white"
+            className={`text-lg font-bold ${titleColor}`}
           >
             {title}
           </h3>
@@ -73,7 +74,7 @@ const GalleryCard = ({ image, title, description, isCenter, isActive }) => {
           {descriptionLines.map((line, index) => (
             <p
               key={index}
-              className="text-xs text-white/80 leading-relaxed"
+              className={`text-xs ${descColor} leading-relaxed`}
             >
               {line}
             </p>
@@ -87,6 +88,10 @@ const GalleryCard = ({ image, title, description, isCenter, isActive }) => {
 const SolutionsSection = () => {
   const { show3DBackground } = useBackground();
   const textColor = show3DBackground ? 'text-white' : 'text-bg-dark';
+  const buttonTextColor = show3DBackground ? 'white' : 'black';
+  const buttonIcon = show3DBackground ? chevronRightWhite : chevronRightBlack;
+  const cardTitleColor = show3DBackground ? 'text-white' : 'text-bg-dark';
+  const cardDescColor = show3DBackground ? 'text-white/80' : 'text-bg-dark/80';
 
   const galleryRef = useRef();
   const buttonRef = useRef();
@@ -206,8 +211,8 @@ const SolutionsSection = () => {
 
               {/* Solutions Button */}
               <AnimatedButton
-                icon={chevronRightWhite}
-                textColor="white"
+                icon={buttonIcon}
+                textColor={buttonTextColor}
                 style={{ backgroundColor: 'rgba(161, 161, 161, 0.2)' }}
               >
                 Solutions
@@ -245,6 +250,8 @@ const SolutionsSection = () => {
                       description={item.description}
                       isCenter={isCenter}
                       isActive={isCenter}
+                      titleColor={cardTitleColor}
+                      descColor={cardDescColor}
                     />
                   </div>
                 );
