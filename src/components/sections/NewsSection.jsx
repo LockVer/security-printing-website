@@ -44,7 +44,7 @@ const NewsSection = () => {
     <section className={`transition-colors duration-800 ${textColor}`}>
       <div className="px-4 sm:px-8 lg:px-18 pt-20 pb-45">
         {/* Top Divider Line */}
-        <div className="w-full mb-16" style={{ height: '0.3px', backgroundColor: '#b0b0b0' }}></div>
+        <div className="w-full mb-16" style={{ height: '1px', backgroundColor: 'rgba(255, 255, 255, 0.5)' }}></div>
         
         {/* Content Container */}
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 lg:gap-0">
@@ -71,7 +71,7 @@ const NewsSection = () => {
                 key={index}
                 href="#"
                 className="flex gap-6 items-start border-b pb-10 last:border-b-0 cursor-pointer"
-                style={{ '--dot-delay': `${index * 0.1}s`, borderBottomColor: '#d1d1d1', borderBottomWidth: '0.3px' }}
+                style={{ '--dot-delay': `${index * 0.1}s`, borderBottomColor: 'rgba(255, 255, 255, 0.5)', borderBottomWidth: '1px' }}
               >
                 {/* Date */}
                 <div className="w-20 sm:w-21 shrink-0">
