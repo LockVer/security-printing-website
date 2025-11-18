@@ -5,7 +5,8 @@ const ParticleCircle = ({
   title,
   size = 'medium',
   highlight = false,
-  onMouseEnter
+  onMouseEnter,
+  isVisible = true // 用于控制弹出动画
 }) => {
   const canvasRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -127,7 +128,10 @@ const ParticleCircle = ({
       style={{
         marginLeft: highlight ? '5px' : '-25px',
         marginRight: highlight ? '5px' : '-25px',
-        transition: 'margin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)'
+        // 弹出动画：从小到大，从透明到不透明
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'scale(1)' : 'scale(0.3)',
+        transition: 'margin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)'
       }}
     >
       <div
