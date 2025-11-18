@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
 import AnimatedButton from '../common/AnimatedButton'
 import ParticleCircle from '../common/ParticleCircle'
+import StaggeredText from '../common/StaggeredText'
 import { useSequentialPopIn } from '../../hooks/animations'
 
 const PartnersSection = () => {
@@ -37,10 +38,13 @@ const PartnersSection = () => {
           {/* Top Section - Title, Button and Description */}
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 lg:gap-40">
             {/* Left Side - Title and Business Button */}
-            <div className="flex flex-col gap-8 lg:gap-9 lg:w-83 lg:shrink-0">
-              <h2 ref={triggerRef} className="font-helvetica text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-normal whitespace-nowrap">
-                Best partners
-              </h2>
+            <div ref={triggerRef} className="flex flex-col gap-8 lg:gap-9 lg:w-83 lg:shrink-0">
+              <StaggeredText
+                text="Best partners"
+                className="font-helvetica text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-normal whitespace-nowrap"
+                wordDelay={100}
+                triggerPoint={0.75}
+              />
               
               {/* Business Button */}
               <AnimatedButton
@@ -54,9 +58,12 @@ const PartnersSection = () => {
             
             {/* Right Side - Description */}
             <div className="lg:w-189 lg:max-w-189">
-              <p className="font-helvetica text-base sm:text-lg lg:text-xl leading-normal text-black">
-                Our company adheres to two core business principles: First, we prioritize national interests, with advanced anti-counterfeiting technology serving as the primary prerequisite for safeguarding the security, economic sovereignty, and long-term developmental interests of partner nations. Second, we uphold the philosophy of mutual benefit and win-win cooperation, establishing stable partnerships with governments worldwide to drive synchronized progress for all parties involved.
-              </p>
+              <StaggeredText
+                text="Our company adheres to two core business principles: First, we prioritize national interests, with advanced anti-counterfeiting technology serving as the primary prerequisite for safeguarding the security, economic sovereignty, and long-term developmental interests of partner nations. Second, we uphold the philosophy of mutual benefit and win-win cooperation, establishing stable partnerships with governments worldwide to drive synchronized progress for all parties involved."
+                className="font-helvetica text-base sm:text-lg lg:text-xl leading-normal text-black"
+                wordDelay={25}
+                triggerPoint={0.75}
+              />
             </div>
           </div>
           
