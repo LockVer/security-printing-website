@@ -41,10 +41,10 @@ const GalleryCard = ({ image, title, description, isCenter, isActive, titleColor
     <div className="flex flex-col gap-4 h-full">
       {/* 图片区域 */}
       <div
-        className={`overflow-hidden rounded-lg flex-shrink-0 transition-all duration-[1500ms] ease-out ${
+        className={`overflow-hidden flex-shrink-0 transition-all duration-[1500ms] ease-out ${
           isCenter
-            ? 'aspect-square' // 中间: 1:1 正方形
-            : 'aspect-[1/2]'   // 两侧: 宽1:高2
+            ? 'aspect-[5/4]' // 中间: 宽5:高4
+            : 'aspect-[6/7]'   // 两侧: 宽6:高7 (高度约为中心的2/3)
         }`}
       >
         <img
@@ -230,18 +230,28 @@ const SolutionsSection = () => {
           >
             <div
               ref={galleryRef}
-              className="flex gap-7"
+              className="flex gap-4"
               style={{ willChange: 'transform' }}
             >
               {galleryItems.map((item, index) => {
-                const isCenter = index === currentIndex;
+                // 视觉中心：5张可见图中的第3张（索引+2）
+                const visualCenterIndex = currentIndex + 2;
+                const isCenter = index === visualCenterIndex;
+
+                // 中心图片宽度约为两侧的2.5倍
+                // 总宽度 = x + x + 2.5x + x + x = 6.5x
+                // gap总和 = 4 * 1rem = 4rem
+                const cardWidth = isCenter
+                  ? 'calc((100% - 4rem) * 2.5 / 6.5)' // 2.5x
+                  : 'calc((100% - 4rem) / 6.5)'; // x
+
                 return (
                   <div
                     key={`gallery-${index}`}
-                    className="gallery__item flex-none"
+                    className="gallery__item flex-none transition-all duration-[1500ms] ease-out"
                     style={{
-                      width: 'calc((100% - 28px) / 5)',
-                      willChange: 'transform'
+                      width: cardWidth,
+                      willChange: 'transform, width'
                     }}
                   >
                     <GalleryCard

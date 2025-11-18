@@ -22,13 +22,19 @@ export const useGalleryNavigation = (
 
   const getItemWidth = useCallback(() => {
     if (!galleryRef.current) return 0;
-    const firstItem = galleryRef.current.querySelector('.gallery__item');
-    if (!firstItem) return 0;
 
-    const itemWidth = firstItem.offsetWidth;
-    const computedStyle = getComputedStyle(galleryRef.current);
-    const gap = parseFloat(computedStyle.gap) || 0;
-    return itemWidth + gap;
+    // 计算一个"单位"的滚动距离（非中心图片宽度 + gap）
+    const containerWidth = galleryRef.current.offsetWidth;
+    const gap = parseFloat(getComputedStyle(galleryRef.current).gap) || 0;
+
+    // 总宽度 = x + x + 2.5x + x + x = 6.5x (其中x为非中心图片宽度)
+    // 可用宽度 = containerWidth - 4*gap
+    // 6.5x = containerWidth - 4*gap
+    // x = (containerWidth - 4*gap) / 6.5
+    const unitWidth = (containerWidth - 4 * gap) / 6.5;
+
+    // 每次滚动一个单位（非中心图片宽度 + gap）
+    return unitWidth + gap;
   }, []);
 
   const slideTo = useCallback((targetIndex) => {
