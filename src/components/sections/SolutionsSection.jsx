@@ -44,7 +44,7 @@ const GalleryCard = ({ image, title, description, isCenter, isActive, titleColor
         className={`overflow-hidden flex-shrink-0 transition-all duration-[1500ms] ease-out ${
           isCenter
             ? 'aspect-[5/4]' // 中间: 宽5:高4
-            : 'aspect-[6/7]'   // 两侧: 宽6:高7 (高度约为中心的2/3)
+            : 'aspect-[2/3]'   // 两侧: 宽2:高3 (高度约为中心的3/4)
         }`}
       >
         <img
@@ -232,7 +232,7 @@ const SolutionsSection = () => {
         >
             <div
               ref={galleryRef}
-              className="flex gap-4"
+              className="flex gap-6"
               style={{ willChange: 'transform' }}
             >
               {galleryItems.map((item, index) => {
@@ -240,12 +240,12 @@ const SolutionsSection = () => {
                 const visualCenterIndex = currentIndex + 2;
                 const isCenter = index === visualCenterIndex;
 
-                // 中心图片宽度约为两侧的2.5倍
-                // 总宽度 = x + x + 2.5x + x + x = 6.5x
-                // gap总和 = 4 * 1rem = 4rem
+                // 中心图片宽度约为两侧的3倍
+                // 总宽度 = x + x + 3x + x + x = 7x
+                // gap总和 = 4 * 1.5rem = 6rem
                 const cardWidth = isCenter
-                  ? 'calc((100% - 4rem) * 2.5 / 6.5)' // 2.5x
-                  : 'calc((100% - 4rem) / 6.5)'; // x
+                  ? 'calc((100% - 6rem) * 3 / 7)' // 3x
+                  : 'calc((100% - 6rem) / 7)'; // x
 
                 return (
                   <div

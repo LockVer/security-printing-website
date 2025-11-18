@@ -27,11 +27,11 @@ export const useGalleryNavigation = (
     const containerWidth = galleryRef.current.offsetWidth;
     const gap = parseFloat(getComputedStyle(galleryRef.current).gap) || 0;
 
-    // 总宽度 = x + x + 2.5x + x + x = 6.5x (其中x为非中心图片宽度)
+    // 总宽度 = x + x + 3x + x + x = 7x (其中x为非中心图片宽度)
     // 可用宽度 = containerWidth - 4*gap
-    // 6.5x = containerWidth - 4*gap
-    // x = (containerWidth - 4*gap) / 6.5
-    const unitWidth = (containerWidth - 4 * gap) / 6.5;
+    // 7x = containerWidth - 4*gap
+    // x = (containerWidth - 4*gap) / 7
+    const unitWidth = (containerWidth - 4 * gap) / 7;
 
     // 每次滚动一个单位（非中心图片宽度 + gap）
     return unitWidth + gap;
