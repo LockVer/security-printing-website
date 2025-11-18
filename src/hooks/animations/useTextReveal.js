@@ -7,7 +7,8 @@ export const useTextReveal = (titleRef, contentRef, config = {}) => {
   const defaults = {
     titleDuration: 1,
     titleEase: 'power3.out',
-    contentDuration: 3,
+    contentDuration: 1, // 每行动画时长
+    contentStagger: 0.8, // 行与行之间的间隔（0.8s让动画有连贯感但不会太快）
     contentEase: 'power2.out',
     motionBlur: true,
     blurAmount: 8,
@@ -51,10 +52,7 @@ export const useTextReveal = (titleRef, contentRef, config = {}) => {
           filter: 'blur(0px)',
           duration: settings.contentDuration,
           ease: settings.contentEase,
-          stagger: {
-            amount: settings.contentDuration,
-            ease: 'none'
-          }
+          stagger: settings.contentStagger
         },
         `-=${settings.overlap}`
       );
