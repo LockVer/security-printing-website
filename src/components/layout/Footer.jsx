@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import { useSlotMachineFlip } from '../../hooks/animations'
+import LanguageSwitcher from '../common/LanguageSwitcher'
 
 // 带 slot machine flip 动效的列表项组件
 const FooterNavItem = ({ children, className = '' }) => {
@@ -119,15 +120,7 @@ const Footer = () => {
           </div>
           
           {/* Right side - Language switch */}
-          <div className="flex items-center gap-2">
-            <span className="text-white font-helvetica text-base">(</span>
-            <div className="flex items-center gap-2">
-              <span className="text-white font-helvetica text-base">CN</span>
-              <div className="w-px h-4 bg-white transform rotate-90"></div>
-              <span className="text-white font-helvetica text-base border-b border-white">EN</span>
-            </div>
-            <span className="text-white font-helvetica text-base">)</span>
-          </div>
+          <LanguageSwitcher isDarkBackground={true} currentLanguage="EN" />
         </div>
         
         {/* Copyright */}
