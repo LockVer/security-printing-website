@@ -25,7 +25,7 @@ const ContactSection = () => {
           
           {/* Inquiries Button */}
           <div 
-            className="inline-flex items-center justify-between px-5 py-3 rounded w-87 h-14 cursor-pointer transition-opacity"
+            className="inline-flex items-center justify-between px-5 py-3 rounded-md w-87 h-14 cursor-pointer transition-opacity"
             style={{ backgroundColor: 'rgba(241, 241, 243, 0.2)' }}
             onMouseEnter={play}
             onMouseLeave={reverse}

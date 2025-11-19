@@ -54,8 +54,9 @@ const LanguageSwitcher = ({ isDarkBackground = false, currentLanguage = 'EN' }) 
         onClick={() => handleLanguageClick('CN')}
         onMouseEnter={cnPlay}
         onMouseLeave={cnReverse}
+        style={{ paddingBottom: '3px' }}
       >
-        <div className="text-wrapper-container relative overflow-hidden" style={{ height: '18px' }}>
+        <div className="text-wrapper-container relative overflow-hidden" style={{ height: '1rem' }}>
           <span
             ref={cnForwardRef}
             className={`text-wrapper text-wrapper--forward block font-helvetica text-base whitespace-nowrap ${textColor}`}
@@ -71,7 +72,7 @@ const LanguageSwitcher = ({ isDarkBackground = false, currentLanguage = 'EN' }) 
             style={{
               color: '#FF6B35',
               lineHeight: '1rem',
-              top: '18px'
+              top: '1rem'
             }}
           >
             CN
@@ -107,8 +108,9 @@ const LanguageSwitcher = ({ isDarkBackground = false, currentLanguage = 'EN' }) 
         onClick={() => handleLanguageClick('EN')}
         onMouseEnter={enPlay}
         onMouseLeave={enReverse}
+        style={{ paddingBottom: '3px' }}
       >
-        <div className="text-wrapper-container relative overflow-hidden" style={{ height: '20px' }}>
+        <div className="text-wrapper-container relative overflow-hidden" style={{ height: '1rem' }}>
           <span
             ref={enForwardRef}
             className={`text-wrapper text-wrapper--forward block font-helvetica text-base whitespace-nowrap ${textColor}`}
@@ -124,7 +126,7 @@ const LanguageSwitcher = ({ isDarkBackground = false, currentLanguage = 'EN' }) 
             style={{
               color: '#FF6B35',
               lineHeight: '1rem',
-              top: '20px'
+              top: '1rem'
             }}
           >
             EN

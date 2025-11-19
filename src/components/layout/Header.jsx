@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import { useSlideIn } from '../../hooks/animations';
 import NavItem from './NavItem';
+import LanguageSwitcher from '../common/LanguageSwitcher';
 
 const Header = () => {
   const headerRef = useRef();
@@ -150,7 +151,7 @@ const Header = () => {
         
         {/* Navigation */}
         <nav
-          className={`rounded px-6 py-6 flex items-center gap-8 h-[70px] backdrop-blur-xl transition-colors duration-300 ${
+          className={`rounded-md px-6 py-6 flex items-center gap-8 h-[70px] backdrop-blur-xl transition-colors duration-300 ${
             isDarkBackground ? 'bg-black/40' : 'bg-white/40'
           }`}
         >
@@ -159,17 +160,9 @@ const Header = () => {
               {item.label}
             </NavItem>
           ))}
-          
+
           {/* Language Switch */}
-          <div className="flex items-center gap-2">
-            <span className={`font-helvetica text-base transition-colors duration-300 ${isDarkBackground ? 'text-white' : 'text-black'}`}>(</span>
-            <div className="flex items-center gap-2">
-              <span className={`font-helvetica text-base transition-colors duration-300 ${isDarkBackground ? 'text-white' : 'text-black'}`}>CN</span>
-              <div className={`w-px h-4 transform rotate-90 transition-colors duration-300 ${isDarkBackground ? 'bg-white' : 'bg-black'}`}></div>
-              <span className={`font-helvetica text-base transition-colors duration-300 ${isDarkBackground ? 'text-white border-white' : 'text-black border-black'} border-b`}>EN</span>
-            </div>
-            <span className={`font-helvetica text-base transition-colors duration-300 ${isDarkBackground ? 'text-white' : 'text-black'}`}>)</span>
-          </div>
+          <LanguageSwitcher isDarkBackground={isDarkBackground} currentLanguage="EN" />
         </nav>
       </div>
     </header>
