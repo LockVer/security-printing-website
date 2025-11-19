@@ -48,10 +48,12 @@ export const useGalleryNavigation = (
     onSlide(targetIndex);
 
     // 创建滚动动画（不再有缩小放大效果）
+    // 优化：缩短时长到0.8s，添加GPU加速
     gsap.to(galleryRef.current, {
       x: -targetIndex * itemWidth,
-      duration: 1.5,
+      duration: 0.8,
       ease: 'power3.out',
+      force3D: true,
       onComplete: () => {
         // 无缝循环：到达边界后瞬间跳转到中间组
         if (realTotal) {

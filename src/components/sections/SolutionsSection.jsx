@@ -81,11 +81,14 @@ const GalleryCard = ({ image, title, description, isCenter, isActive, titleColor
     <div className="flex flex-col gap-4 h-full">
       {/* 图片区域 */}
       <div
-        className={`overflow-hidden flex-shrink-0 transition-all duration-[1500ms] ease-out ${
+        className={`overflow-hidden flex-shrink-0 ease-out ${
           isCenter
             ? 'aspect-[5/4]' // 中间: 宽5:高4
             : 'aspect-[2/3]'   // 两侧: 宽2:高3 (高度约为中心的3/4)
         }`}
+        style={{
+          transition: 'aspect-ratio 800ms ease-out'
+        }}
       >
         <img
           src={image}
@@ -154,6 +157,7 @@ const SolutionsSection = () => {
 
   const galleryRef = useRef();
   const buttonRef = useRef();
+  const rafIdRef = useRef(null); // 用于节流鼠标移动事件
 
   // 原始画廊数据
   const originalItems = [
@@ -226,20 +230,35 @@ const SolutionsSection = () => {
   };
 
   const handleMouseMove = (e) => {
-    if (!galleryRef.current || !buttonRef.current) return;
+    // 优化：使用 requestAnimationFrame 节流，限制到60fps
+    if (rafIdRef.current !== null) return;
 
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    // 立即捕获事件数据，避免在异步回调中访问事件对象
+    const currentTarget = e.currentTarget;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-    const isLeftHalf = x < rect.width / 2;
-    setButtonType(isLeftHalf ? 'prev' : 'next');
+    rafIdRef.current = requestAnimationFrame(() => {
+      if (!galleryRef.current || !buttonRef.current) {
+        rafIdRef.current = null;
+        return;
+      }
 
-    gsap.to(buttonRef.current, {
-      x: x,
-      y: y,
-      duration: 0.2,
-      ease: 'power2.out'
+      const rect = currentTarget.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      const isLeftHalf = x < rect.width / 2;
+      setButtonType(isLeftHalf ? 'prev' : 'next');
+
+      gsap.to(buttonRef.current, {
+        x: x,
+        y: y,
+        duration: 0.2,
+        ease: 'power2.out'
+      });
+
+      rafIdRef.current = null;
     });
   };
 
@@ -307,10 +326,11 @@ const SolutionsSection = () => {
                 return (
                   <div
                     key={`gallery-${index}`}
-                    className="gallery__item flex-none transition-all duration-[1500ms] ease-out"
+                    className="gallery__item flex-none ease-out"
                     style={{
                       width: cardWidth,
-                      willChange: 'transform, width'
+                      transition: 'width 800ms ease-out',
+                      willChange: 'width'
                     }}
                   >
                     <GalleryCard
