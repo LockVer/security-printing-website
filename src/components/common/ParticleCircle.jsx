@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './ParticleCircle.css';
+import businessCircle from '../../assets/images/business-circle.png';
 
 const ParticleCircle = ({
   title,
@@ -28,7 +29,9 @@ const ParticleCircle = ({
         // 弹出动画：从小到大，从透明到不透明
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? 'scale(1)' : 'scale(0.3)',
-        transition: 'margin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)'
+        transition: 'margin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        width: `${config.width}px`,
+        height: `${config.height}px`
       }}
     >
       <div
@@ -44,7 +47,7 @@ const ParticleCircle = ({
           transform: `${highlight ? 'scale(1.25)' : 'scale(1)'} ${isHovered ? 'scale(1.03)' : ''}`,
           transition: 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)',
           willChange: 'transform',
-          background: 'url(/business-circle.png)',
+          background: `url(${businessCircle})`,
           backgroundSize: 'contain',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
@@ -54,7 +57,7 @@ const ParticleCircle = ({
         }}
       >
         {/* 文字层 */}
-        <div className="relative z-10 px-8 max-w-[200px]">
+        <div className="relative z-10 px-8 max-w-[200px] flex items-center justify-center">
           <p
             className={`
               font-helvetica text-xl lg:text-2xl xl:text-3xl leading-tight text-center
