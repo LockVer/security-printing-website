@@ -7,26 +7,15 @@ const LiquidChromeBackground = ({ children }) => {
   const backgroundRef = useRef();
   const [show3DBackground, setShow3DBackground] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  
-  useEffect(() => {
-    console.log('[LiquidChrome] Component mounted, show3DBackground:', show3DBackground);
-  }, []);
-  
-  useEffect(() => {
-    console.log('[LiquidChrome] State changed - show3DBackground:', show3DBackground, 'isTransitioning:', isTransitioning);
-  }, [show3DBackground, isTransitioning]);
-  
+
   useEffect(() => {
     const solutionsSection = document.querySelector('[data-section="solutions"]');
     const contactSection = document.querySelector('[data-section="contact"]');
-    
+
     if (!solutionsSection) {
-      console.log('[LiquidChrome] Solutions section not found');
       return;
     }
-    
-    console.log('[LiquidChrome] Setting up observers');
-    
+
     let hasTriggeredFadeOut = false;
     let hasTriggeredFadeIn = false;
     
@@ -38,25 +27,11 @@ const LiquidChromeBackground = ({ children }) => {
           const sectionMiddle = rect.top + rect.height / 2;
           const isMiddleInViewport = sectionMiddle < viewportHeight && sectionMiddle > 0;
           const isScrollingDown = rect.top < viewportHeight / 2;
-          
-          console.log('[LiquidChrome] Solutions intersection:', {
-            isIntersecting: entry.isIntersecting,
-            intersectionRatio: entry.intersectionRatio.toFixed(2),
-            sectionMiddle: sectionMiddle.toFixed(0),
-            viewportHeight,
-            isMiddleInViewport,
-            isScrollingDown,
-            hasTriggeredFadeOut,
-            hasTriggeredFadeIn
-          });
-          
+
           if (isMiddleInViewport && !hasTriggeredFadeOut && isScrollingDown) {
-            console.log('[LiquidChrome] Section middle in viewport (scrolling down), triggering fade out');
             hasTriggeredFadeOut = true;
             hasTriggeredFadeIn = false;
 
-            // 立即更新状态，让文字颜色变化
-            console.log('[LiquidChrome] Setting show3DBackground to FALSE');
             setShow3DBackground(false);
 
             if (backgroundRef.current) {
@@ -69,12 +44,9 @@ const LiquidChromeBackground = ({ children }) => {
           }
 
           if (!isMiddleInViewport && hasTriggeredFadeOut && !hasTriggeredFadeIn && rect.top > 0) {
-            console.log('[LiquidChrome] Section middle left viewport (scrolling up), triggering fade in');
             hasTriggeredFadeIn = true;
             hasTriggeredFadeOut = false;
 
-            // 立即更新状态，让文字颜色变化
-            console.log('[LiquidChrome] Setting show3DBackground to TRUE');
             setShow3DBackground(true);
 
             if (backgroundRef.current) {
@@ -88,7 +60,8 @@ const LiquidChromeBackground = ({ children }) => {
         });
       },
       {
-        threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+        // 优化：减少阈值数量，从11个到3个，提升性能
+        threshold: [0, 0.5, 1],
         rootMargin: '0px'
       }
     );
@@ -100,13 +73,7 @@ const LiquidChromeBackground = ({ children }) => {
       contactObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach(entry => {
-            console.log('[LiquidChrome] Contact intersection:', {
-              isIntersecting: entry.isIntersecting,
-              intersectionRatio: entry.intersectionRatio.toFixed(2)
-            });
-            
             if (entry.isIntersecting && entry.intersectionRatio > 0) {
-              console.log('[LiquidChrome] Contact in view, showing background');
               setShow3DBackground(true);
               if (backgroundRef.current) {
                 gsap.to(backgroundRef.current, {
@@ -148,7 +115,7 @@ const LiquidChromeBackground = ({ children }) => {
           amplitude={0.3}
           frequencyX={2.2}
           frequencyY={1.6}
-          interactive={true}
+          interactive={false}
         />
       </div>
       {children}
