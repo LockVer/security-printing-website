@@ -3,7 +3,7 @@ import { useSlotMachineFlip, useImageZoom } from '../../hooks/animations'
 import { useBackground } from '../../contexts/BackgroundContext'
 import intaglioTech from '../../assets/images/intaglio-tech.png'
 import techCardBg from '../../assets/images/tech-card-bg.svg'
-import chevronRight from '../../assets/images/chevron-right.svg'
+import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
 
 const HeroSection = () => {
   const { show3DBackground } = useBackground();
@@ -67,10 +67,10 @@ const HeroSection = () => {
               </span>
             </div>
             <div className="w-4 h-4 flex items-center justify-center">
-              <img 
-                src={chevronRight} 
-                alt="Arrow Right" 
-                className="w-1 h-2"
+              <img
+                src={chevronRightBlack}
+                alt="Arrow Right"
+                className="w-3 h-3"
               />
             </div>
           </div>
