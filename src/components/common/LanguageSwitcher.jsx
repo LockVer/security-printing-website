@@ -1,13 +1,13 @@
-import React, { useState, useRef } from 'react'
+import React, { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSlotMachineFlip } from '../../hooks/animations'
 
 /**
  * LanguageSwitcher - 语言切换组件
  * @param {boolean} isDarkBackground - 是否在深色背景上（控制颜色）
- * @param {string} currentLanguage - 当前激活的语言 'CN' | 'EN'
  */
-const LanguageSwitcher = ({ isDarkBackground = false, currentLanguage = 'EN' }) => {
-  const [activeLanguage, setActiveLanguage] = useState(currentLanguage)
+const LanguageSwitcher = ({ isDarkBackground = false }) => {
+  const { i18n } = useTranslation()
 
   // CN 按钮的 refs 和动画
   const cnForwardRef = useRef()
@@ -30,9 +30,13 @@ const LanguageSwitcher = ({ isDarkBackground = false, currentLanguage = 'EN' }) 
   const fillColor = isDarkBackground ? 'white' : 'black'
   const fillOpacity = '0.4'
 
+  // 获取当前激活的语言（i18n 语言码转换为 CN/EN）
+  const activeLanguage = i18n.language === 'zh' ? 'CN' : 'EN'
+
   const handleLanguageClick = (lang) => {
-    setActiveLanguage(lang)
-    // 这里可以添加实际的语言切换逻辑
+    // 切换语言：CN -> zh, EN -> en
+    const languageCode = lang === 'CN' ? 'zh' : 'en'
+    i18n.changeLanguage(languageCode)
   }
 
   return (
