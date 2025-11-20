@@ -17,9 +17,7 @@ function App() {
       <section data-section="news">
         <NewsSection />
       </section>
-      <section data-section="solutions">
-        <SolutionsSection />
-      </section>
+      <SolutionsSection />
       <section data-section="partners">
         <PartnersSection />
       </section>
