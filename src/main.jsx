@@ -12,6 +12,9 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import './styles.css'
 import reportWebVitals from './reportWebVitals.js'
 
+// 初始化 i18n
+import './i18n'
+
 import App from './App.jsx'
 
 const rootRoute = createRootRoute({

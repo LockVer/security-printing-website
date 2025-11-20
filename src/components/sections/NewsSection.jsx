@@ -1,44 +1,16 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import { useBackground } from '../../contexts/BackgroundContext'
 import chevronRightWhite from '../../assets/images/chevron-right-white.svg'
 import AnimatedButton from '../common/AnimatedButton'
 
 const NewsSection = () => {
+  const { t } = useTranslation('news');
   const { show3DBackground } = useBackground();
   const textColor = show3DBackground ? 'text-white' : 'text-bg-dark';
-  // 新闻数据
-  const newsItems = [
-    {
-      date: "2025.03.25",
-      title: "About Our Patent Certificate",
-      category: "Patent Certificate"
-    },
-    {
-      date: "2025.03.25", 
-      title: "Brazil International Entertainment and Gaming Exhibition",
-      category: "Exhibition"
-    },
-    {
-      date: "2025.03.25",
-      title: "Hologram Security Technology", 
-      category: "Lasted Technology"
-    },
-    {
-      date: "2025.03.25",
-      title: "QR Code & Digital Security Technology",
-      category: "Lasted Technology"
-    },
-    {
-      date: "2025.03.25",
-      title: "Microtext Printing Technology",
-      category: "Lasted Technology"
-    },
-    {
-      date: "2025.03.25",
-      title: "3D True Color Dynamic Depth Effect",
-      category: "Lasted Technology"
-    }
-  ]
+
+  // 从翻译文件获取新闻数据
+  const newsItems = t('newsItems', { returnObjects: true });
 
   return (
     <section className={`transition-colors duration-800 ${textColor}`}>
@@ -51,16 +23,16 @@ const NewsSection = () => {
           {/* Left Side - Title and News Button */}
           <div className="flex flex-col gap-8 lg:gap-9 lg:w-69 lg:shrink-0">
             <h2 className="font-helvetica text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-normal min-w-max">
-              New Topics
+              {t('title')}
             </h2>
-            
+
             {/* News Button */}
             <AnimatedButton
               icon={chevronRightWhite}
               textColor="white"
               style={{ backgroundColor: 'rgba(161, 161, 161, 0.2)' }}
             >
-              News
+              {t('button')}
             </AnimatedButton>
           </div>
           

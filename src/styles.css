@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 @theme {
@@ -10,9 +9,9 @@
   --color-text-gray: #726766;
   --color-accent-orange: #e86621;
   --color-silver: #c0c0c0;
-  
-  /* 自定义字体 */
-  --font-family-helvetica: Helvetica, Arial, sans-serif;
+
+  /* 自定义字体 - 英文用 Helvetica，中文回退到 Noto Sans SC */
+  --font-family-helvetica: Helvetica, 'Noto Sans SC', Arial, sans-serif;
 }
 
 body {

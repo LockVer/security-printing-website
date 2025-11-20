@@ -1,4 +1,5 @@
 import React, { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSlotMachineFlip, useImageZoom } from '../../hooks/animations'
 import { useBackground } from '../../contexts/BackgroundContext'
 import intaglioTech from '../../assets/images/intaglio-tech.png'
@@ -6,6 +7,8 @@ import techCardBg from '../../assets/images/tech-card-bg.svg'
 import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
 
 const HeroSection = () => {
+  const { t } = useTranslation('hero');
+  const { t: tCommon } = useTranslation('common');
   const { show3DBackground } = useBackground();
   const viewMoreWhiteRef = useRef();
   const viewMoreOrangeRef = useRef();
@@ -27,11 +30,10 @@ const HeroSection = () => {
         {/* Mission Text - Left side - width: 787px */}
         <div className="w-197 flex flex-col gap-4 justify-start items-start">
           <h1 className={`w-197 h-14 font-helvetica font-bold text-5xl leading-tight ${textColor}`}>
-            INNOVATIVE SECURITY PRINTING
+            {t('mainTitle')}
           </h1>
           <p className={`w-172 h-17 font-helvetica text-xl leading-relaxed ${textColor}`}>
-            Safeguarding national tax governance security with innovative anti-counterfeiting technology, 
-            becoming a trusted strategic partner for governments around the world!
+            {t('subtitle')}
           </p>
         </div>
         
@@ -51,19 +53,19 @@ const HeroSection = () => {
             onMouseLeave={reverse}
           >
             <div className="relative inline-block overflow-hidden" style={{ height: '1em', lineHeight: '1em' }}>
-              <span 
+              <span
                 ref={viewMoreWhiteRef}
                 className="block font-helvetica text-base text-black whitespace-nowrap"
                 style={{ lineHeight: '1em' }}
               >
-                View More
+                {tCommon('viewMore')}
               </span>
-              <span 
+              <span
                 ref={viewMoreOrangeRef}
                 className="block font-helvetica text-base text-black whitespace-nowrap absolute left-0"
                 style={{ top: '1em', lineHeight: '1em' }}
               >
-                View More
+                {tCommon('viewMore')}
               </span>
             </div>
             <div className="w-4 h-4 flex items-center justify-center">
@@ -78,12 +80,12 @@ const HeroSection = () => {
           {/* Technology Content - z-index:3, left:13px;top:20px;width:333px */}
           <div className="absolute left-3 top-5 w-83 flex flex-col gap-5 justify-start items-start z-30">
             <p className="w-83 h-3 font-helvetica text-xs text-black">
-              Lasted Technology
+              {t('lastedTech.title')}
             </p>
             {/* Technology details - gap:26px */}
             <div className="w-83 flex flex-row gap-7 justify-start items-start">
               {/* Technology Image - 168px × 102px */}
-              <div 
+              <div
                 className="w-42 h-26 flex-shrink-0 overflow-hidden rounded"
                 onMouseEnter={imageZoom.play}
                 onMouseLeave={imageZoom.reverse}
@@ -96,14 +98,14 @@ const HeroSection = () => {
                   style={{ transformOrigin: 'center center' }}
                 />
               </div>
-              
+
               {/* Technology Text - 228px */}
               <div className="w-57 flex flex-col gap-1 justify-start items-start">
                 <h3 className="w-57 h-7 font-helvetica font-normal text-2xl text-black">
-                  INTAGLIO
+                  {t('lastedTech.name')}
                 </h3>
                 <p className="w-57 h-9 font-helvetica font-normal text-base text-black leading-tight">
-                  3D True Color Dynamic Depth Effect
+                  {t('lastedTech.description')}
                 </p>
               </div>
             </div>

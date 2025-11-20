@@ -1,10 +1,12 @@
 import React, { useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { useSlideIn } from '../../hooks/animations';
 import NavItem from './NavItem';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 
 const Header = () => {
+  const { t } = useTranslation('header');
   const headerRef = useRef();
   const [isDarkBackground, setIsDarkBackground] = React.useState(true);
   
@@ -126,15 +128,15 @@ const Header = () => {
       observer.disconnect();
     };
   }, []);
-  
+
   const navItems = [
-    { label: 'Top', href: '#'},
-    { label: 'Solutions', href: '#' },
-    { label: 'News', href: '#' },
-    { label: 'Products', href: '#' },
-    { label: 'Tech & Design +', href: '#' },
-    { label: 'Business', href: '#' },
-    { label: 'Contact', href: '#', active: true }
+    { label: t('nav.top'), href: '#'},
+    { label: t('nav.solutions'), href: '#' },
+    { label: t('nav.news'), href: '#' },
+    { label: t('nav.products'), href: '#' },
+    { label: t('nav.techDesign'), href: '#' },
+    { label: t('nav.business'), href: '#' },
+    { label: t('nav.contact'), href: '#', active: true }
   ];
   
   return (
@@ -146,7 +148,7 @@ const Header = () => {
       <div className="flex items-center justify-between px-10 py-9">
         {/* Logo */}
         <div className={`font-helvetica font-bold text-xl transition-colors duration-300 ${isDarkBackground ? 'text-white' : 'text-black'}`}>
-          logo
+          {t('logo')}
         </div>
         
         {/* Navigation */}
@@ -162,7 +164,7 @@ const Header = () => {
           ))}
 
           {/* Language Switch */}
-          <LanguageSwitcher isDarkBackground={isDarkBackground} currentLanguage="EN" />
+          <LanguageSwitcher isDarkBackground={isDarkBackground} />
         </nav>
       </div>
     </header>

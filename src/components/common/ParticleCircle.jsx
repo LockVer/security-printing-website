@@ -60,7 +60,7 @@ const ParticleCircle = ({
         <div className="relative z-10 px-8 max-w-[200px] flex items-center justify-center">
           <p
             className={`
-              font-helvetica text-xl lg:text-2xl xl:text-3xl leading-tight text-center
+              font-helvetica text-xl lg:text-2xl xl:text-3xl leading-tight text-center break-words
               ${isHovered ? 'scale-105' : 'scale-100'}
             `}
             style={{

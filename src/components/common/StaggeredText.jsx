@@ -15,8 +15,8 @@ const StaggeredText = ({ text, className, wordDelay = 25, triggerPoint = 0.15 })
           style={{
             opacity: index < visibleItems ? 1 : 0,
             transform: index < visibleItems ? 'translateY(0)' : 'translateY(4px)',
-            display: 'inline-block',
-            whiteSpace: 'pre',
+            display: 'inline',
+            whiteSpace: 'pre-wrap',
             transition: 'opacity 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
             willChange: 'opacity, transform'
           }}

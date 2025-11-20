@@ -11,6 +11,7 @@ import enServices from './locales/en/services.js';
 import enPartners from './locales/en/partners.js';
 import enStandard from './locales/en/standard.js';
 import enContact from './locales/en/contact.js';
+import enFooter from './locales/en/footer.js';
 
 // 导入中文翻译
 import zhCommon from './locales/zh/common.js';
@@ -22,6 +23,7 @@ import zhServices from './locales/zh/services.js';
 import zhPartners from './locales/zh/partners.js';
 import zhStandard from './locales/zh/standard.js';
 import zhContact from './locales/zh/contact.js';
+import zhFooter from './locales/zh/footer.js';
 
 // 从 localStorage 获取保存的语言，默认为英文
 const savedLanguage = localStorage.getItem('language') || 'en';
@@ -40,6 +42,7 @@ i18n
         partners: enPartners,
         standard: enStandard,
         contact: enContact,
+        footer: enFooter,
       },
       zh: {
         common: zhCommon,
@@ -51,6 +54,7 @@ i18n
         partners: zhPartners,
         standard: zhStandard,
         contact: zhContact,
+        footer: zhFooter,
       }
     },
     lng: savedLanguage, // 使用保存的语言

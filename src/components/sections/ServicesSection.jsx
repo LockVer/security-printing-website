@@ -1,4 +1,5 @@
 import React, { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useImageZoom } from '../../hooks/animations'
 import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
 import arrowUpRightWhite from '../../assets/images/arrow-up-right-white.svg'
@@ -8,32 +9,36 @@ import service3 from '../../assets/images/service-3.png'
 import AnimatedButton from '../common/AnimatedButton'
 
 const ServicesSection = () => {
+  const { t } = useTranslation('services');
   const image1Ref = useRef();
   const image2Ref = useRef();
   const image3Ref = useRef();
-  
+
   const zoom1 = useImageZoom(image1Ref);
   const zoom2 = useImageZoom(image2Ref);
   const zoom3 = useImageZoom(image3Ref);
-  
+
+  // 从翻译文件获取服务数据
+  const serviceItems = t('items', { returnObjects: true });
+
   const services = [
     {
       image: service1,
-      title: "Anti-counterfeiting Technology",
-      subtitle: "Selection",
-      description: "Your Role"
+      title: serviceItems[0].title,
+      subtitle: serviceItems[0].subtitle,
+      description: serviceItems[0].description
     },
     {
       image: service2,
-      title: "Digital Tax Receipt Management System",
-      subtitle: "Traceability", 
-      description: "Full Lifecycle"
+      title: serviceItems[1].title,
+      subtitle: serviceItems[1].subtitle,
+      description: serviceItems[1].description
     },
     {
       image: service3,
-      title: "Anti-counterfeiting Design",
-      subtitle: "Aesthetics",
-      description: "Cultural Integration"
+      title: serviceItems[2].title,
+      subtitle: serviceItems[2].subtitle,
+      description: serviceItems[2].description
     }
   ]
 
@@ -45,16 +50,16 @@ const ServicesSection = () => {
           {/* Left Side - Title and Tech & Design Button */}
           <div className="flex flex-col gap-8 lg:gap-9 lg:w-79 lg:shrink-0">
             <h2 className="font-helvetica text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-normal">
-              The services we offer
+              {t('title')}
             </h2>
-            
+
             {/* Tech & Design Button */}
             <AnimatedButton
               icon={chevronRightBlack}
               textColor="black"
               className="bg-white"
             >
-              Tech & Design
+              {t('button')}
             </AnimatedButton>
           </div>
           

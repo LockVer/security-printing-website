@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
 import AnimatedButton from '../common/AnimatedButton'
 import ParticleCircle from '../common/ParticleCircle'
@@ -6,26 +7,30 @@ import StaggeredText from '../common/StaggeredText'
 import { useSequentialPopIn } from '../../hooks/animations'
 
 const PartnersSection = () => {
+  const { t } = useTranslation('partners');
   const [activeIndex, setActiveIndex] = useState(0) // 默认第一个圆是活跃状态
 
   // 使用依次弹出动画 hook：4个圆圈，每个间隔350ms，距离顶部15%时触发
   const { visibleItems, triggerRef } = useSequentialPopIn(4, 350, 0.15)
 
+  // 从翻译文件获取业务原则
+  const principles = t('principles', { returnObjects: true });
+
   const businessPrinciples = [
     {
-      title: "Manufactured & supplied",
+      title: principles[0],
       size: "medium",
     },
     {
-      title: "Local factory",
+      title: principles[1],
       size: "medium",
     },
     {
-      title: "Technical Support",
+      title: principles[2],
       size: "medium",
     },
     {
-      title: "Customization",
+      title: principles[3],
       size: "medium",
     }
   ]
@@ -40,27 +45,27 @@ const PartnersSection = () => {
             {/* Left Side - Title and Business Button */}
             <div ref={triggerRef} className="flex flex-col gap-8 lg:gap-9 lg:w-83 lg:shrink-0">
               <StaggeredText
-                text="Best partners"
+                text={t('title')}
                 className="font-helvetica text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-normal whitespace-nowrap"
                 wordDelay={100}
                 triggerPoint={0.75}
               />
-              
+
               {/* Business Button */}
               <AnimatedButton
                 icon={chevronRightBlack}
                 textColor="black"
                 className="bg-white"
               >
-                Business
+                {t('button')}
               </AnimatedButton>
             </div>
-            
+
             {/* Right Side - Description */}
-            <div className="lg:w-189 lg:max-w-189">
+            <div className="flex-1 lg:max-w-3xl">
               <StaggeredText
-                text="Our company adheres to two core business principles: First, we prioritize national interests, with advanced anti-counterfeiting technology serving as the primary prerequisite for safeguarding the security, economic sovereignty, and long-term developmental interests of partner nations. Second, we uphold the philosophy of mutual benefit and win-win cooperation, establishing stable partnerships with governments worldwide to drive synchronized progress for all parties involved."
-                className="font-helvetica text-base sm:text-lg lg:text-xl leading-normal text-black"
+                text={t('description')}
+                className="font-helvetica text-base sm:text-lg lg:text-xl leading-relaxed text-black break-words"
                 wordDelay={25}
                 triggerPoint={0.75}
               />
@@ -96,7 +101,7 @@ const PartnersSection = () => {
                 }}
               >
                 <p className="font-helvetica text-xl lg:text-2xl xl:text-3xl leading-relaxed text-black text-center whitespace-nowrap">
-                  High efficiency / Strategic reserves / Government centralized procurement / Stable supply / Low risk
+                  {t('benefits')}
                 </p>
               </div>
             </div>
