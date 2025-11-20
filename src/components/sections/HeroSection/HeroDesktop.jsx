@@ -153,8 +153,8 @@ const HeroDesktop = () => {
               <div
                 className="flex flex-col justify-start items-start"
                 style={{
-                  flex: 1,
-                  gap: 'max(0.25rem, 0.25vw)'
+                  minWidth: '55%',
+                  gap: 'max(0.25rem, 0.25vw)',
                 }}
               >
                 <h3
