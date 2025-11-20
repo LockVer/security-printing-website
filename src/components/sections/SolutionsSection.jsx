@@ -82,14 +82,7 @@ const GalleryCard = ({ image, title, description, isCenter, isActive, titleColor
     <div className="flex flex-col gap-4 h-full">
       {/* 图片区域 */}
       <div
-        className={`overflow-hidden flex-shrink-0 ease-out ${
-          isCenter
-            ? 'aspect-[5/4]' // 中间: 宽5:高4
-            : 'aspect-[2/3]'   // 两侧: 宽2:高3 (高度约为中心的3/4)
-        }`}
-        style={{
-          transition: 'aspect-ratio 800ms ease-out'
-        }}
+        className="gallery__image overflow-hidden flex-shrink-0"
       >
         <img
           src={image}
@@ -322,20 +315,11 @@ const SolutionsSection = () => {
                 const visualCenterIndex = currentIndex + 2;
                 const isCenter = index === visualCenterIndex;
 
-                // 中心图片宽度约为两侧的3倍
-                // 总宽度 = x + x + 3x + x + x = 7x
-                // gap总和 = 4 * 1.5rem = 6rem
-                const cardWidth = isCenter
-                  ? 'calc((100% - 6rem) * 3 / 7)' // 3x
-                  : 'calc((100% - 6rem) / 7)'; // x
-
                 return (
                   <div
                     key={`gallery-${index}`}
-                    className="gallery__item flex-none ease-out"
+                    className="gallery__item flex-none"
                     style={{
-                      width: cardWidth,
-                      transition: 'width 800ms ease-out',
                       willChange: 'width'
                     }}
                   >

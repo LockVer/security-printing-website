@@ -6,102 +6,54 @@ import { BackgroundContext } from '../../contexts/BackgroundContext';
 const LiquidChromeBackground = ({ children }) => {
   const backgroundRef = useRef();
   const [show3DBackground, setShow3DBackground] = useState(true);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+  const isBackground3DVisibleRef = useRef(true);
 
   useEffect(() => {
     const solutionsSection = document.querySelector('[data-section="solutions"]');
     const contactSection = document.querySelector('[data-section="contact"]');
 
-    if (!solutionsSection) {
+    if (!solutionsSection || !contactSection) {
       return;
     }
 
-    let hasTriggeredFadeOut = false;
-    let hasTriggeredFadeIn = false;
-    
-    const solutionsObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          const rect = entry.boundingClientRect;
-          const viewportHeight = window.innerHeight;
-          const sectionMiddle = rect.top + rect.height / 2;
-          const isMiddleInViewport = sectionMiddle < viewportHeight && sectionMiddle > 0;
-          const isScrollingDown = rect.top < viewportHeight / 2;
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const solutionsTop = solutionsSection.offsetTop;
+      const contactTop = contactSection.offsetTop;
+      const offset = window.innerHeight * 0.3;
 
-          if (isMiddleInViewport && !hasTriggeredFadeOut && isScrollingDown) {
-            hasTriggeredFadeOut = true;
-            hasTriggeredFadeIn = false;
+      const inHeroNews = scrollY < solutionsTop - offset;
+      const inContact = scrollY >= contactTop - offset;
+      const shouldShow = inHeroNews || inContact;
 
-            setShow3DBackground(false);
+      // 只在状态真正改变时才更新
+      if (shouldShow !== isBackground3DVisibleRef.current) {
+        isBackground3DVisibleRef.current = shouldShow;
+        setShow3DBackground(shouldShow);
 
-            if (backgroundRef.current) {
-              gsap.to(backgroundRef.current, {
-                opacity: 0,
-                duration: 0.8,
-                ease: 'power2.inOut'
-              });
-            }
-          }
-
-          if (!isMiddleInViewport && hasTriggeredFadeOut && !hasTriggeredFadeIn && rect.top > 0) {
-            hasTriggeredFadeIn = true;
-            hasTriggeredFadeOut = false;
-
-            setShow3DBackground(true);
-
-            if (backgroundRef.current) {
-              gsap.to(backgroundRef.current, {
-                opacity: 1,
-                duration: 0.8,
-                ease: 'power2.inOut'
-              });
-            }
-          }
-        });
-      },
-      {
-        // 优化：减少阈值数量，从11个到3个，提升性能
-        threshold: [0, 0.5, 1],
-        rootMargin: '0px'
-      }
-    );
-    
-    solutionsObserver.observe(solutionsSection);
-    
-    let contactObserver;
-    if (contactSection) {
-      contactObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting && entry.intersectionRatio > 0) {
-              setShow3DBackground(true);
-              if (backgroundRef.current) {
-                gsap.to(backgroundRef.current, {
-                  opacity: 1,
-                  duration: 0.8,
-                  ease: 'power2.inOut'
-                });
-              }
-            }
+        if (backgroundRef.current) {
+          // 立即杀死任何正在进行的动画，直接设置目标值
+          gsap.killTweensOf(backgroundRef.current);
+          gsap.to(backgroundRef.current, {
+            opacity: shouldShow ? 1 : 0,
+            duration: 0.6,
+            ease: 'power2.out'
           });
-        },
-        {
-          threshold: [0, 0.1],
-          rootMargin: '0px'
         }
-      );
-      
-      contactObserver.observe(contactSection);
-    }
-    
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
     return () => {
-      solutionsObserver.disconnect();
-      if (contactObserver) {
-        contactObserver.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+      if (backgroundRef.current) {
+        gsap.killTweensOf(backgroundRef.current);
       }
     };
   }, []);
-  
+
   return (
     <BackgroundContext.Provider value={{ show3DBackground }}>
       <div
