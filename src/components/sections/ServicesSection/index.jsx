@@ -1,18 +1,11 @@
 import React from 'react'
-import { useBreakpoint } from '../../../hooks/useBreakpoint'
 import ServicesDesktop from './ServicesDesktop'
-import ServicesMobile from './ServicesMobile'
 
 /**
- * ServicesSection - 响应式服务组件
+ * ServicesSection - 服务组件
+ * 暂时只使用桌面版，移动端适配待后续开发
  */
 const ServicesSection = () => {
-  const breakpoint = useBreakpoint()
-
-  if (breakpoint === 'mobile') {
-    return <ServicesMobile />
-  }
-
   return <ServicesDesktop />
 }
 

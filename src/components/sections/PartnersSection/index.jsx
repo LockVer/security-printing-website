@@ -1,18 +1,11 @@
 import React from 'react'
-import { useBreakpoint } from '../../../hooks/useBreakpoint'
 import PartnersDesktop from './PartnersDesktop'
-import PartnersMobile from './PartnersMobile'
 
 /**
- * PartnersSection - 响应式合作伙伴组件
+ * PartnersSection - 合作伙伴组件
+ * 暂时只使用桌面版，移动端适配待后续开发
  */
 const PartnersSection = () => {
-  const breakpoint = useBreakpoint()
-
-  if (breakpoint === 'mobile') {
-    return <PartnersMobile />
-  }
-
   return <PartnersDesktop />
 }
 

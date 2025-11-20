@@ -1,18 +1,11 @@
 import React from 'react'
-import { useBreakpoint } from '../../../hooks/useBreakpoint'
 import NewsDesktop from './NewsDesktop'
-import NewsMobile from './NewsMobile'
 
 /**
- * NewsSection - 响应式新闻组件
+ * NewsSection - 新闻组件
+ * 暂时只使用桌面版，移动端适配待后续开发
  */
 const NewsSection = () => {
-  const breakpoint = useBreakpoint()
-
-  if (breakpoint === 'mobile') {
-    return <NewsMobile />
-  }
-
   return <NewsDesktop />
 }
 
