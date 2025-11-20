@@ -1,16 +1,20 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
-import AnimatedButton from '../common/AnimatedButton'
-import ParticleCircle from '../common/ParticleCircle'
-import StaggeredText from '../common/StaggeredText'
-import { useSequentialPopIn } from '../../hooks/animations'
+import chevronRightBlack from '../../../assets/images/chevron-right-black.svg'
+import AnimatedButton from '../../common/AnimatedButton'
+import ParticleCircle from '../../common/ParticleCircle'
+import StaggeredText from '../../common/StaggeredText'
+import { useSequentialPopIn } from '../../../hooks/animations'
 
-const PartnersSection = () => {
-  const { t } = useTranslation('partners');
+/**
+ * PartnersDesktop - 桌面版合作伙伴
+ * 4个圆圈横向排列，部分重叠
+ */
+const PartnersDesktop = () => {
+  const { t } = useTranslation('partners')
   const [activeIndex, setActiveIndex] = useState(0) // 默认第一个圆是活跃状态
 
-  // 使用依次弹出动画 hook：4个圆圈，每个间隔350ms，距离顶部15%时触发
+
   const { visibleItems, triggerRef } = useSequentialPopIn(4, 350, 0.15)
 
   // 从翻译文件获取业务原则
@@ -71,7 +75,7 @@ const PartnersSection = () => {
               />
             </div>
           </div>
-          
+
           {/* Bottom Section - Business Circles and Benefits */}
           <div className="flex flex-col gap-8">
             {/* Business Circles with Particle Effect */}
@@ -87,16 +91,17 @@ const PartnersSection = () => {
                 />
               ))}
             </div>
-            
+
             {/* Benefits Bar */}
             <div className="flex justify-center">
               <div
-                className="rounded-3xl px-16 py-8"
+                className="px-16 py-8"
                 style={{
                   backgroundColor: '#d4d4d6',
-                  transform: activeIndex === 0 ? 'translateY(0)' : 'translateY(50px)',
+                  borderRadius: '0.417vw',
+                  transform: activeIndex === 0 ? 'translateY(0)' : 'translateY(80px)',
                   opacity: activeIndex === 0 ? 1 : 0,
-                  transition: 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease',
+                  transition: 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease',
                   pointerEvents: activeIndex === 0 ? 'auto' : 'none'
                 }}
               >
@@ -112,4 +117,4 @@ const PartnersSection = () => {
   )
 }
 
-export default PartnersSection
+export default PartnersDesktop

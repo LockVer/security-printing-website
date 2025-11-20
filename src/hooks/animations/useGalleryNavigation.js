@@ -14,6 +14,8 @@ export const useGalleryNavigation = (
   const autoPlayTimerRef = useRef(null);
   const isAnimatingRef = useRef(false);
   const currentIndexRef = useRef(currentIndex);
+  const resizeTimeoutRef = useRef(null);
+  const isResizingRef = useRef(false);
 
   // 保持 currentIndexRef 同步
   useEffect(() => {
@@ -22,9 +24,15 @@ export const useGalleryNavigation = (
 
   // 计算宽度值
   const getWidths = useCallback(() => {
-    if (!galleryRef.current) return { unitWidth: 0, centerWidth: 0, sideWidth: 0, gap: 0 };
+    if (!galleryRef.current) return { unitWidth: 0, centerWidth: 0, sideWidth: 0, gap: 0, itemWidth: 0, centerAspectRatio: 5 / 4, sideAspectRatio: 2 / 3 };
 
     const containerWidth = galleryRef.current.offsetWidth;
+
+    // 确保容器有有效宽度
+    if (!containerWidth || containerWidth <= 0) {
+      return { unitWidth: 0, centerWidth: 0, sideWidth: 0, gap: 0, itemWidth: 0, centerAspectRatio: 5 / 4, sideAspectRatio: 2 / 3 };
+    }
+
     const gap = parseFloat(getComputedStyle(galleryRef.current).gap) || 0;
     const unitWidth = (containerWidth - 4 * gap) / 7;
 
@@ -88,9 +96,13 @@ export const useGalleryNavigation = (
   const slideTo = useCallback((targetIndex) => {
     if (isAnimatingRef.current || !galleryRef.current) return;
 
+    const { itemWidth, centerWidth, sideWidth, centerAspectRatio, sideAspectRatio } = getWidths();
+
+    // 如果宽度无效，不执行动画
+    if (itemWidth <= 0 || centerWidth <= 0) return;
+
     isAnimatingRef.current = true;
 
-    const { itemWidth, centerWidth, sideWidth, centerAspectRatio, sideAspectRatio } = getWidths();
     const oldVisualCenter = currentIndexRef.current + 2;
     const newVisualCenter = targetIndex + 2;
 
@@ -215,6 +227,91 @@ export const useGalleryNavigation = (
       });
     }
   }, [realTotal, getWidths, setWidthsInstant]);
+
+  // 处理窗口 resize - 使用节流优化性能
+  useEffect(() => {
+    let rafId = null;
+
+    const updateLayout = () => {
+      if (!galleryRef.current) return;
+
+      const { itemWidth, centerWidth, sideWidth, centerAspectRatio, sideAspectRatio } = getWidths();
+      if (itemWidth <= 0) return;
+
+      const visualCenterIndex = currentIndexRef.current + 2;
+      const items = galleryRef.current.querySelectorAll('.gallery__item');
+
+      // 平滑过渡到新位置
+      gsap.to(galleryRef.current, {
+        x: -currentIndexRef.current * itemWidth,
+        duration: 0.25,
+        ease: 'power2.out',
+        overwrite: true,
+        force3D: true
+      });
+
+      // 平滑过渡所有卡片的宽度和比例
+      items.forEach((item, index) => {
+        const isCenter = index === visualCenterIndex;
+        const imageContainer = item.querySelector('.gallery__image');
+
+        gsap.to(item, {
+          width: isCenter ? centerWidth : sideWidth,
+          duration: 0.25,
+          ease: 'power2.out',
+          overwrite: true
+        });
+
+        if (imageContainer) {
+          gsap.to(imageContainer, {
+            aspectRatio: isCenter ? centerAspectRatio : sideAspectRatio,
+            duration: 0.25,
+            ease: 'power2.out',
+            overwrite: true
+          });
+        }
+      });
+
+      isResizingRef.current = false;
+    };
+
+    const handleResize = () => {
+      // 标记正在 resize
+      isResizingRef.current = true;
+
+      // 取消之前的 RAF
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+
+      // 清除之前的定时器
+      if (resizeTimeoutRef.current) {
+        clearTimeout(resizeTimeoutRef.current);
+      }
+
+      // 使用 RAF 确保在下一帧更新
+      rafId = requestAnimationFrame(() => {
+        updateLayout();
+
+        // resize 结束后的清理
+        resizeTimeoutRef.current = setTimeout(() => {
+          isResizingRef.current = false;
+        }, 200);
+      });
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+      if (resizeTimeoutRef.current) {
+        clearTimeout(resizeTimeoutRef.current);
+      }
+    };
+  }, [getWidths]);
 
   useEffect(() => {
     return () => {

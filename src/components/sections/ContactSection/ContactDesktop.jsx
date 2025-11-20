@@ -1,12 +1,15 @@
 import React, { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import externalLinkWhite from '../../assets/images/external-link-white.svg'
-import { useSlotMachineFlip } from '../../hooks/animations'
+import externalLinkWhite from '../../../assets/images/external-link-white.svg'
+import { useSlotMachineFlip } from '../../../hooks/animations'
 
-const ContactSection = () => {
-  const { t } = useTranslation('contact');
-  const whiteTextRef = useRef();
-  const orangeTextRef = useRef();
+/**
+ * ContactDesktop - 桌面版联系我们
+ */
+const ContactDesktop = () => {
+  const { t } = useTranslation('contact')
+  const whiteTextRef = useRef()
+  const orangeTextRef = useRef()
 
   const { play, reverse } = useSlotMachineFlip(
     { white: whiteTextRef, orange: orangeTextRef },
@@ -14,9 +17,10 @@ const ContactSection = () => {
       duration: 0.3,
       ease: 'none'
     }
-  );
+  )
+
   return (
-    <section className=" text-white relative">
+    <section className="text-white relative">
       <div className="px-4 sm:px-8 lg:px-18 py-32 min-h-screen flex flex-col items-center justify-center">
         {/* Content Container */}
         <div className="flex flex-col items-center justify-center gap-12 text-center">
@@ -60,4 +64,4 @@ const ContactSection = () => {
   )
 }
 
-export default ContactSection
+export default ContactDesktop
