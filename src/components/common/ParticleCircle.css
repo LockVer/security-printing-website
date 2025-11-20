@@ -1,31 +1,123 @@
-/* 粒子圆圈浮动动画 - 只负责上下浮动 */
+/* 容器 - 负责浮动动画（使用 translate3d 启用 GPU 加速） */
 @keyframes floatAnimation {
   0%, 100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-20px);
+    transform: translate3d(0, -20px, 0);
   }
 }
 
-.particle-circle-float {
+.particle-circle-container {
+  will-change: transform;
+  transition: margin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.5s ease-out,
+              z-index 0s;
+  opacity: 0;
+  position: relative;
+  z-index: 1;
+  /* 确保内容不被裁切 */
+  overflow: visible;
+  /* 居中圆球 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.particle-circle-container.visible {
+  opacity: 1;
   animation: floatAnimation 3s ease-in-out infinite;
 }
 
-/* 为每个圆圈添加不同的延迟,创造错落有致的浮动效果 */
-.particle-circle-float:nth-child(1) {
+/* Highlight 状态时提升 z-index，避免被其他圆球覆盖 */
+.particle-circle.highlight {
+  z-index: 10;
+}
+
+.particle-circle-container.container-highlight {
+  z-index: 10;
+}
+
+/* 兼容性处理：使用 :has 选择器（现代浏览器） */
+.particle-circle-container:has(.particle-circle.highlight) {
+  z-index: 10;
+}
+
+/* 为每个圆圈添加不同的延迟，创造错落有致的浮动效果 */
+.particle-circle-container:nth-child(1) {
   animation-delay: 0s;
 }
 
-
-.particle-circle-float:nth-child(2) {
+.particle-circle-container:nth-child(2) {
   animation-delay: 0.2s;
 }
 
-.particle-circle-float:nth-child(3) {
+.particle-circle-container:nth-child(3) {
   animation-delay: 0.4s;
 }
 
-.particle-circle-float:nth-child(4) {
+.particle-circle-container:nth-child(4) {
   animation-delay: 0.6s;
+}
+
+/* 圆圈主体 - 负责缩放和背景 */
+.particle-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+  /* 启用 GPU 加速 */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+  z-index: 1;
+}
+
+/* 文字容器 */
+.particle-circle-text {
+  position: relative;
+  z-index: 10;
+  padding: 0 2rem;
+  max-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 文字样式 */
+.particle-circle-title {
+  font-family: 'Helvetica', sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
+  line-height: 1.2;
+  text-align: center;
+  font-weight: 300;
+  color: #000000;
+  transition: color 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+              font-weight 0.6s ease,
+              transform 0.3s ease;
+  will-change: color, font-weight;
+}
+
+/* 激活状态 */
+.particle-circle-title.active {
+  font-weight: 400;
+  color: #e86621;
+}
+
+/* Hover 状态 */
+.particle-circle-title.hovered {
+  transform: scale(1.05);
+}
+
+/* 性能优化：减少重绘 - 但不对容器使用 contain，避免裁剪 */
+.particle-circle,
+.particle-circle-title {
+  contain: layout style;
 }
