@@ -1,12 +1,15 @@
 import React from 'react'
-import { useBackground } from '../../contexts/BackgroundContext'
-import chevronRightWhite from '../../assets/images/chevron-right-white.svg'
-import AnimatedButton from '../common/AnimatedButton'
+import { useBackground } from '../../../contexts/BackgroundContext'
+import chevronRightWhite from '../../../assets/images/chevron-right-white.svg'
+import AnimatedButton from '../../common/AnimatedButton'
 
-const NewsSection = () => {
-  const { show3DBackground } = useBackground();
-  const textColor = show3DBackground ? 'text-white' : 'text-bg-dark';
-  // 新闻数据
+/**
+ * NewsDesktop - 桌面版新闻
+ */
+const NewsDesktop = () => {
+  const { show3DBackground } = useBackground()
+  const textColor = show3DBackground ? 'text-white' : 'text-bg-dark'
+
   const newsItems = [
     {
       date: "2025.03.25",
@@ -14,13 +17,13 @@ const NewsSection = () => {
       category: "Patent Certificate"
     },
     {
-      date: "2025.03.25", 
+      date: "2025.03.25",
       title: "Brazil International Entertainment and Gaming Exhibition",
       category: "Exhibition"
     },
     {
       date: "2025.03.25",
-      title: "Hologram Security Technology", 
+      title: "Hologram Security Technology",
       category: "Lasted Technology"
     },
     {
@@ -45,7 +48,7 @@ const NewsSection = () => {
       <div className="px-4 sm:px-8 lg:px-18 pt-20 pb-45">
         {/* Top Divider Line */}
         <div className="w-full mb-16" style={{ height: '1px', backgroundColor: 'rgba(255, 255, 255, 0.5)' }}></div>
-        
+
         {/* Content Container */}
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 lg:gap-0">
           {/* Left Side - Title and News Button */}
@@ -53,7 +56,7 @@ const NewsSection = () => {
             <h2 className="font-helvetica text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-normal min-w-max">
               New Topics
             </h2>
-            
+
             {/* News Button */}
             <AnimatedButton
               icon={chevronRightWhite}
@@ -63,7 +66,7 @@ const NewsSection = () => {
               News
             </AnimatedButton>
           </div>
-          
+
           {/* Right Side - News List */}
           <div className="flex flex-col gap-5 lg:w-229 lg:max-w-229">
             {newsItems.map((item, index) => (
@@ -79,12 +82,12 @@ const NewsSection = () => {
                     {item.date}
                   </p>
                 </div>
-                
+
                 {/* Content */}
                 <div className="flex-1 flex flex-col gap-4">
                   <h3 className="font-helvetica text-base leading-normal relative overflow-hidden group/title cursor-pointer inline-block w-fit">
                     <span className="relative z-10 group-hover/title:text-black transition-colors duration-300">{item.title}</span>
-                    <span 
+                    <span
                       className="absolute left-0 top-0 h-full bg-white w-0 group-hover/title:w-full transition-all duration-300 ease-out"
                       style={{ zIndex: -1 }}
                     ></span>
@@ -93,11 +96,11 @@ const NewsSection = () => {
                     {item.category}
                   </p>
                 </div>
-                
+
                 {/* Orange Dot */}
-                <span 
+                <span
                   className="news-list-dot shrink-0 w-2 h-2 rounded-full mt-2"
-                  style={{ 
+                  style={{
                     backgroundColor: 'rgb(239, 104, 34)',
                     animation: 'pulse-dot 1s ease-in-out infinite',
                     animationDelay: 'var(--dot-delay, 0s)'
@@ -113,4 +116,4 @@ const NewsSection = () => {
   )
 }
 
-export default NewsSection
+export default NewsDesktop

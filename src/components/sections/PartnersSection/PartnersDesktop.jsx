@@ -1,14 +1,17 @@
 import React, { useState } from 'react'
-import chevronRightBlack from '../../assets/images/chevron-right-black.svg'
-import AnimatedButton from '../common/AnimatedButton'
-import ParticleCircle from '../common/ParticleCircle'
-import StaggeredText from '../common/StaggeredText'
-import { useSequentialPopIn } from '../../hooks/animations'
+import chevronRightBlack from '../../../assets/images/chevron-right-black.svg'
+import AnimatedButton from '../../common/AnimatedButton'
+import ParticleCircle from '../../common/ParticleCircle'
+import StaggeredText from '../../common/StaggeredText'
+import { useSequentialPopIn } from '../../../hooks/animations'
 
-const PartnersSection = () => {
-  const [activeIndex, setActiveIndex] = useState(0) // 默认第一个圆是活跃状态
+/**
+ * PartnersDesktop - 桌面版合作伙伴
+ * 4个圆圈横向排列，部分重叠
+ */
+const PartnersDesktop = () => {
+  const [activeIndex, setActiveIndex] = useState(0)
 
-  // 使用依次弹出动画 hook：4个圆圈，每个间隔350ms，距离顶部15%时触发
   const { visibleItems, triggerRef } = useSequentialPopIn(4, 350, 0.15)
 
   const businessPrinciples = [
@@ -45,7 +48,7 @@ const PartnersSection = () => {
                 wordDelay={100}
                 triggerPoint={0.75}
               />
-              
+
               {/* Business Button */}
               <AnimatedButton
                 icon={chevronRightBlack}
@@ -55,7 +58,7 @@ const PartnersSection = () => {
                 Business
               </AnimatedButton>
             </div>
-            
+
             {/* Right Side - Description */}
             <div className="lg:w-189 lg:max-w-189">
               <StaggeredText
@@ -66,7 +69,7 @@ const PartnersSection = () => {
               />
             </div>
           </div>
-          
+
           {/* Bottom Section - Business Circles and Benefits */}
           <div className="flex flex-col gap-8">
             {/* Business Circles with Particle Effect */}
@@ -82,7 +85,7 @@ const PartnersSection = () => {
                 />
               ))}
             </div>
-            
+
             {/* Benefits Bar */}
             <div className="flex justify-center">
               <div
@@ -107,4 +110,4 @@ const PartnersSection = () => {
   )
 }
 
-export default PartnersSection
+export default PartnersDesktop
