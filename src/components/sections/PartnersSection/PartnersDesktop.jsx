@@ -89,12 +89,13 @@ const PartnersDesktop = () => {
             {/* Benefits Bar */}
             <div className="flex justify-center">
               <div
-                className="rounded-3xl px-16 py-8"
+                className="px-16 py-8"
                 style={{
                   backgroundColor: '#d4d4d6',
-                  transform: activeIndex === 0 ? 'translateY(0)' : 'translateY(50px)',
+                  borderRadius: '0.417vw',
+                  transform: activeIndex === 0 ? 'translateY(0)' : 'translateY(80px)',
                   opacity: activeIndex === 0 ? 1 : 0,
-                  transition: 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease',
+                  transition: 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease',
                   pointerEvents: activeIndex === 0 ? 'auto' : 'none'
                 }}
               >
