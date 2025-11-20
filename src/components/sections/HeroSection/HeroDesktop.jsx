@@ -27,18 +27,18 @@ const HeroDesktop = () => {
   return (
     <section className={`transition-colors duration-800 ${textColor}`}>
       {/* Main Content Area */}
-      <div className="h-220 flex flex-row justify-between items-end px-18 pb-57">
+      <div className="h-220 flex flex-row items-end px-18 pb-57" style={{ gap: 'max(2rem, 2vw)' }}>
         {/* Mission Text - Left side */}
-        <div className="flex-1 flex flex-col gap-4 justify-start items-start" style={{ maxWidth: '50vw' }}>
+        <div className="flex-1 flex flex-col gap-4 justify-start items-start">
           <h1
             className={`font-helvetica font-bold leading-tight ${textColor}`}
-            style={{ fontSize: 'max(2rem, 3.5vw)' }}
+            style={{ fontSize: 'max(2rem, 3.5vw)', whiteSpace: 'nowrap' }}
           >
             INNOVATIVE SECURITY PRINTING
           </h1>
           <p
             className={`font-helvetica leading-relaxed ${textColor}`}
-            style={{ fontSize: 'max(0.875rem, 1.25vw)', maxWidth: '87%' }}
+            style={{ fontSize: 'max(0.875rem, 1.25vw)', maxWidth: '85%' }}
           >
             Safeguarding national tax governance security with innovative anti-counterfeiting technology,
             becoming a trusted strategic partner for governments around the world!
