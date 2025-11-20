@@ -58,8 +58,15 @@ export const useSequentialPopIn = (itemCount, delay = 200, triggerPoint = 0.35) 
             timeoutsRef.current.push(timeout);
           }
         }
-      } else if (!isInTriggerZone && hasTriggeredRef.current) {
-        // 离开触发区域：重置状态，隐藏所有圈
+      }
+
+      // 只有当整个 section 完全离开视口，并且下一个 section 完全占满屏幕时才隐藏圆球
+      // 向下滚动：section 底部离开顶部后，再多滚动一个视口高度
+      // 向上滚动：section 顶部离开底部后，再多滚动一个视口高度
+      const hasCompletelyLeftViewport = rect.bottom < -viewportHeight || rect.top > viewportHeight * 2;
+
+      if (hasCompletelyLeftViewport && hasTriggeredRef.current) {
+        // 整个 section 已完全离开视口：重置状态，隐藏所有圈
         hasTriggeredRef.current = false;
         setVisibleItems(new Array(itemCount).fill(false));
 
