@@ -279,9 +279,6 @@ export const useGalleryNavigation = (
       // 标记正在 resize
       isResizingRef.current = true;
 
-      // 暂停自动播放，避免冲突
-      stopAutoPlay();
-
       // 取消之前的 RAF
       if (rafId) {
         cancelAnimationFrame(rafId);
@@ -296,11 +293,9 @@ export const useGalleryNavigation = (
       rafId = requestAnimationFrame(() => {
         updateLayout();
 
-        // resize 结束后的清理和恢复自动播放
+        // resize 结束后的清理
         resizeTimeoutRef.current = setTimeout(() => {
           isResizingRef.current = false;
-          // 恢复自动播放
-          resetAutoPlay();
         }, 200);
       });
     };
@@ -316,7 +311,7 @@ export const useGalleryNavigation = (
         clearTimeout(resizeTimeoutRef.current);
       }
     };
-  }, [getWidths, stopAutoPlay, resetAutoPlay]);
+  }, [getWidths]);
 
   useEffect(() => {
     return () => {
