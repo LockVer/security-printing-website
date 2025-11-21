@@ -13,9 +13,12 @@
     "@tanstack/react-router": "^1.132.0",
     "@tanstack/react-router-devtools": "^1.132.0",
     "gsap": "^3.13.0",
+    "i18next": "^25.6.3",
     "ogl": "^1.0.11",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-i18next": "^16.3.5",
+    "three": "^0.181.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.17",

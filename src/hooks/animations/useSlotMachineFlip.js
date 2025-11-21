@@ -3,11 +3,11 @@ import gsap from 'gsap';
 
 const PRESETS = {
   default: {
-    duration: 0.3,
-    ease: 'none'
+    duration: 0.2,
+    ease: 'power2.out'
   },
   fast: {
-    duration: 0.2,
+    duration: 0.15,
     ease: 'power2.out'
   }
 };
@@ -55,26 +55,26 @@ export const useSlotMachineFlip = (targetRef, config = 'default') => {
   const reverse = () => {
     const whiteEl = targetRef.white?.current;
     const orangeEl = targetRef.orange?.current;
-    
+
     if (!whiteEl || !orangeEl) return;
-    
+
     tweensRef.current.forEach(tween => tween.kill());
     tweensRef.current = [];
-    
+
     const whiteTween = gsap.to(whiteEl, {
       y: 0,
-      duration: 0.2,
+      duration: 0.15,
       ease: 'power2.out',
       overwrite: 'auto'
     });
-    
+
     const orangeTween = gsap.to(orangeEl, {
       y: 0,
-      duration: 0.2,
+      duration: 0.15,
       ease: 'power2.out',
       overwrite: 'auto'
     });
-    
+
     tweensRef.current.push(whiteTween, orangeTween);
   };
   

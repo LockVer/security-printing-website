@@ -4,7 +4,7 @@ import { useSlotMachineFlip } from '../../hooks/animations';
 const NavItem = ({ children, href, isActive = false, isDark = true }) => {
   const defaultTextRef = useRef();
   const orangeTextRef = useRef();
-  
+
   const { play, reverse } = useSlotMachineFlip(
     { white: defaultTextRef, orange: orangeTextRef },
     {
@@ -12,23 +12,23 @@ const NavItem = ({ children, href, isActive = false, isDark = true }) => {
       distance: '100%'
     }
   );
-  
+
   return (
-    <a 
+    <a
       href={href}
       className={`relative inline-block overflow-hidden ${isActive ? 'font-bold' : ''}`}
-      onMouseEnter={isActive ? undefined : play}
-      onMouseLeave={isActive ? undefined : reverse}
+      onMouseEnter={play}
+      onMouseLeave={reverse}
       style={{ height: '1em', lineHeight: '1em' }}
     >
-      <span 
+      <span
         ref={defaultTextRef}
         className={`block font-helvetica text-base whitespace-nowrap transition-colors duration-300 ${isDark ? 'text-white' : 'text-black'}`}
         style={{ lineHeight: '1em' }}
       >
         {children}
       </span>
-      <span 
+      <span
         ref={orangeTextRef}
         className="block font-helvetica text-base whitespace-nowrap absolute left-0"
         style={{ color: '#FF6B35', top: '1em', lineHeight: '1em' }}

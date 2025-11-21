@@ -1,0 +1,175 @@
+import React, { useRef, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import gsap from 'gsap'
+import { useSlideIn } from '../../../hooks/animations'
+import NavItem from '../NavItem'
+import LanguageSwitcher from '../../common/LanguageSwitcher'
+
+/**
+ * HeaderDesktop - 桌面版头部
+ * 包含完整的水平导航栏
+ */
+const HeaderDesktop = () => {
+  const { t } = useTranslation('header')
+  const headerRef = useRef()
+  const [isDarkBackground, setIsDarkBackground] = React.useState(true)
+  useSlideIn(headerRef, {
+    direction: 'top',
+    distance: '100%',
+    duration: 0.6,
+    delay: 1,
+    ease: 'power3.out',
+    opacity: true
+  })
+
+  useEffect(() => {
+    const checkBackground = () => {
+      if (!headerRef.current) return
+
+      const headerRect = headerRef.current.getBoundingClientRect()
+      const centerY = headerRect.bottom + 10
+
+      let element = document.elementFromPoint(window.innerWidth / 2, centerY)
+
+      if (!element) {
+        setIsDarkBackground(true)
+        return
+      }
+
+      let maxDepth = 15
+      let depth = 0
+
+      while (element && depth < maxDepth) {
+        if (element === headerRef.current) {
+          element = element.nextElementSibling || element.parentElement
+          depth++
+          continue
+        }
+
+        const styles = window.getComputedStyle(element)
+        const bgColor = styles.backgroundColor
+        const bgImage = styles.backgroundImage
+
+        if ((bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') ||
+            (bgImage && bgImage !== 'none')) {
+
+          if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+            const rgb = bgColor.match(/\d+/g)
+
+            if (rgb && rgb.length >= 3) {
+              const r = parseInt(rgb[0])
+              const g = parseInt(rgb[1])
+              const b = parseInt(rgb[2])
+              const brightness = (r * 299 + g * 587 + b * 114) / 1000
+
+              setIsDarkBackground(brightness < 128)
+              return
+            }
+          }
+
+          if (bgImage && bgImage !== 'none') {
+            setIsDarkBackground(true)
+            return
+          }
+        }
+
+        element = element.parentElement
+        depth++
+      }
+
+      setIsDarkBackground(true)
+    }
+
+    checkBackground()
+
+    let ticking = false
+    const scrollHandler = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          checkBackground()
+          ticking = false
+        })
+        ticking = true
+      }
+    }
+
+    window.addEventListener('scroll', scrollHandler, { passive: true })
+
+    const footer = document.querySelector('footer')
+    if (!footer || !headerRef.current) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            gsap.to(headerRef.current, {
+              opacity: 0,
+              duration: 0.5,
+              ease: 'power2.out'
+            })
+          } else {
+            gsap.to(headerRef.current, {
+              opacity: 1,
+              duration: 0.5,
+              ease: 'power2.out'
+            })
+          }
+        })
+      },
+      {
+        threshold: 0,
+        rootMargin: '0px'
+      }
+    )
+
+    observer.observe(footer)
+
+    return () => {
+      window.removeEventListener('scroll', scrollHandler)
+      observer.disconnect()
+    }
+  }, [])
+
+  const navItems = [
+    { label: t('nav.top'), href: '#'},
+    { label: t('nav.solutions'), href: '#' },
+    { label: t('nav.news'), href: '#' },
+    { label: t('nav.products'), href: '#' },
+    { label: t('nav.techDesign'), href: '#' },
+    { label: t('nav.business'), href: '#' },
+    { label: t('nav.contact'), href: '#', active: true }
+  ]
+
+  return (
+    <header
+      ref={headerRef}
+      className="w-full fixed top-0 left-0 z-50"
+      style={{ opacity: 0 }}
+    >
+      <div className="flex items-center justify-between px-10 py-9">
+        {/* Logo */}
+        <div className={`font-helvetica font-bold text-xl transition-colors duration-300 ${isDarkBackground ? 'text-white' : 'text-black'}`}>
+          {t('logo')}
+        </div>
+
+        {/* Navigation */}
+        <nav
+          className={`rounded-md px-6 py-6 flex items-center gap-8 h-[70px] backdrop-blur-xl transition-colors duration-300 ${
+            isDarkBackground ? 'bg-black/40' : 'bg-white/40'
+          }`}
+        >
+          {navItems.map((item, index) => (
+            <NavItem key={index} href={item.href} isActive={item.active} isDark={isDarkBackground}>
+              {item.label}
+            </NavItem>
+          ))}
+
+          {/* Language Switch */}
+          <LanguageSwitcher isDarkBackground={isDarkBackground} />
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+export default HeaderDesktop

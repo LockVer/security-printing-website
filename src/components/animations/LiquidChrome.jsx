@@ -47,7 +47,8 @@ export const LiquidChrome = ({
           vec2 fragCoord = uvCoord * uResolution.xy;
           vec2 uv = (2.0 * fragCoord - uResolution.xy) / min(uResolution.x, uResolution.y);
 
-          for (float i = 1.0; i < 10.0; i++){
+          // 优化：减少迭代次数从10次到6次，提升性能
+          for (float i = 1.0; i < 7.0; i++){
               uv.x += uAmplitude / i * cos(i * uFrequencyX * uv.y + uTime + uMouse.x * 3.14159);
               uv.y += uAmplitude / i * cos(i * uFrequencyY * uv.x + uTime + uMouse.y * 3.14159);
           }
@@ -63,16 +64,8 @@ export const LiquidChrome = ({
       }
 
       void main() {
-          vec4 col = vec4(0.0);
-          int samples = 0;
-          for (int i = -1; i <= 1; i++){
-              for (int j = -1; j <= 1; j++){
-                  vec2 offset = vec2(float(i), float(j)) * (1.0 / min(uResolution.x, uResolution.y));
-                  col += renderImage(vUv + offset);
-                  samples++;
-              }
-          }
-          gl_FragColor = col / float(samples);
+          // 优化：移除多次采样，提升性能
+          gl_FragColor = renderImage(vUv);
       }
     `;
 
@@ -105,24 +98,40 @@ export const LiquidChrome = ({
     window.addEventListener('resize', resize);
     resize();
 
+    // 优化：使用 requestAnimationFrame 节流鼠标移动事件
+    let pendingMouseUpdate = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+
+    function updateMousePosition() {
+      const mouseUniform = program.uniforms.uMouse.value;
+      mouseUniform[0] = lastMouseX;
+      mouseUniform[1] = lastMouseY;
+      pendingMouseUpdate = false;
+    }
+
     function handleMouseMove(event) {
       const rect = container.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = 1 - (event.clientY - rect.top) / rect.height;
-      const mouseUniform = program.uniforms.uMouse.value;
-      mouseUniform[0] = x;
-      mouseUniform[1] = y;
+      lastMouseX = (event.clientX - rect.left) / rect.width;
+      lastMouseY = 1 - (event.clientY - rect.top) / rect.height;
+
+      if (!pendingMouseUpdate) {
+        pendingMouseUpdate = true;
+        requestAnimationFrame(updateMousePosition);
+      }
     }
 
     function handleTouchMove(event) {
       if (event.touches.length > 0) {
         const touch = event.touches[0];
         const rect = container.getBoundingClientRect();
-        const x = (touch.clientX - rect.left) / rect.width;
-        const y = 1 - (touch.clientY - rect.top) / rect.height;
-        const mouseUniform = program.uniforms.uMouse.value;
-        mouseUniform[0] = x;
-        mouseUniform[1] = y;
+        lastMouseX = (touch.clientX - rect.left) / rect.width;
+        lastMouseY = 1 - (touch.clientY - rect.top) / rect.height;
+
+        if (!pendingMouseUpdate) {
+          pendingMouseUpdate = true;
+          requestAnimationFrame(updateMousePosition);
+        }
       }
     }
 
