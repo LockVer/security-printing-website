@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import chevronRightBlack from '../../../assets/images/chevron-right-black.svg'
 import arrowUpRightWhite from '../../../assets/images/arrow-up-right-white.svg'
 import service1 from '../../../assets/images/service-1.png'
@@ -11,24 +12,29 @@ import AnimatedButton from '../../common/AnimatedButton'
  * 垂直堆叠，简化卡片
  */
 const ServicesMobile = () => {
+  const { t } = useTranslation('services')
+
+  // 从翻译文件获取服务数据
+  const serviceItems = t('items', { returnObjects: true })
+
   const services = [
     {
       image: service1,
-      title: "Anti-counterfeiting Technology",
-      subtitle: "Selection",
-      description: "Your Role"
+      title: serviceItems[0].title,
+      subtitle: serviceItems[0].subtitle,
+      description: serviceItems[0].description
     },
     {
       image: service2,
-      title: "Digital Tax Receipt Management System",
-      subtitle: "Traceability",
-      description: "Full Lifecycle"
+      title: serviceItems[1].title,
+      subtitle: serviceItems[1].subtitle,
+      description: serviceItems[1].description
     },
     {
       image: service3,
-      title: "Anti-counterfeiting Design",
-      subtitle: "Aesthetics",
-      description: "Cultural Integration"
+      title: serviceItems[2].title,
+      subtitle: serviceItems[2].subtitle,
+      description: serviceItems[2].description
     }
   ]
 
@@ -38,7 +44,7 @@ const ServicesMobile = () => {
         {/* Title and Button */}
         <div className="flex flex-col gap-6 mb-8">
           <h2 className="font-helvetica text-3xl font-normal leading-normal">
-            The services we offer
+            {t('title')}
           </h2>
 
           <AnimatedButton
@@ -46,7 +52,7 @@ const ServicesMobile = () => {
             textColor="black"
             className="bg-white"
           >
-            Tech & Design
+            {t('button')}
           </AnimatedButton>
         </div>
 

@@ -1,4 +1,5 @@
 import React, { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSlotMachineFlip, useImageZoom } from '../../../hooks/animations'
 import { useBackground } from '../../../contexts/BackgroundContext'
 import intaglioTech from '../../../assets/images/intaglio-tech.png'
@@ -10,6 +11,7 @@ import chevronRightBlack from '../../../assets/images/chevron-right-black.svg'
  * 上下堆叠布局，自适应高度
  */
 const HeroMobile = () => {
+  const { t } = useTranslation('hero')
   const { show3DBackground } = useBackground()
   const viewMoreWhiteRef = useRef()
   const viewMoreOrangeRef = useRef()
@@ -31,11 +33,10 @@ const HeroMobile = () => {
         {/* Mission Text */}
         <div className="flex flex-col gap-4">
           <h1 className={`font-helvetica font-bold text-3xl leading-tight ${textColor}`}>
-            INNOVATIVE SECURITY PRINTING
+            {t('mainTitle')}
           </h1>
           <p className={`font-helvetica text-base leading-relaxed ${textColor}`}>
-            Safeguarding national tax governance security with innovative anti-counterfeiting technology,
-            becoming a trusted strategic partner for governments around the world!
+            {t('subtitle')}
           </p>
         </div>
 
@@ -60,14 +61,14 @@ const HeroMobile = () => {
                 className="block font-helvetica text-sm text-black whitespace-nowrap"
                 style={{ lineHeight: '1em' }}
               >
-                View More
+                {t('lastedTech.viewMore')}
               </span>
               <span
                 ref={viewMoreOrangeRef}
                 className="block font-helvetica text-sm text-black whitespace-nowrap absolute left-0"
                 style={{ top: '1em', lineHeight: '1em' }}
               >
-                View More
+                {t('lastedTech.viewMore')}
               </span>
             </div>
             <div className="w-3 h-3 flex items-center justify-center">
@@ -82,7 +83,7 @@ const HeroMobile = () => {
           {/* Technology Content */}
           <div className="absolute left-3 top-4 right-3 flex flex-col gap-3 z-30">
             <p className="font-helvetica text-xs text-black">
-              Lasted Technology
+              {t('lastedTech.title')}
             </p>
             {/* Technology details - 移动端横向排列 */}
             <div className="flex flex-row gap-3 items-start">
@@ -104,10 +105,10 @@ const HeroMobile = () => {
               {/* Technology Text */}
               <div className="flex flex-col gap-1">
                 <h3 className="font-helvetica font-normal text-lg text-black">
-                  INTAGLIO
+                  {t('lastedTech.name')}
                 </h3>
                 <p className="font-helvetica font-normal text-xs text-black leading-tight">
-                  3D True Color Dynamic Depth Effect
+                  {t('lastedTech.description')}
                 </p>
               </div>
             </div>

@@ -11,5 +11,6 @@ export default {
     title: 'Lasted Technology',
     name: 'INTAGLIO',
     description: '3D True Color Dynamic Depth Effect',
+    viewMore: 'View More'
   }
 }

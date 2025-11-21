@@ -7,7 +7,7 @@ import { useSlotMachineFlip } from '../../hooks/animations'
  * @param {boolean} isDarkBackground - 是否在深色背景上（控制颜色）
  */
 const LanguageSwitcher = ({ isDarkBackground = false }) => {
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation('header')
 
   // CN 按钮的 refs 和动画
   const cnForwardRef = useRef()
@@ -68,7 +68,7 @@ const LanguageSwitcher = ({ isDarkBackground = false }) => {
               lineHeight: '1rem'
             }}
           >
-            CN
+            {t('language.cn')}
           </span>
           <span
             ref={cnBackwardRef}
@@ -79,7 +79,7 @@ const LanguageSwitcher = ({ isDarkBackground = false }) => {
               top: '1rem'
             }}
           >
-            CN
+            {t('language.cn')}
           </span>
         </div>
         {/* 静态下划线 */}
@@ -122,7 +122,7 @@ const LanguageSwitcher = ({ isDarkBackground = false }) => {
               lineHeight: '1rem'
             }}
           >
-            EN
+            {t('language.en')}
           </span>
           <span
             ref={enBackwardRef}
@@ -133,7 +133,7 @@ const LanguageSwitcher = ({ isDarkBackground = false }) => {
               top: '1rem'
             }}
           >
-            EN
+            {t('language.en')}
           </span>
         </div>
         {/* 静态下划线 */}

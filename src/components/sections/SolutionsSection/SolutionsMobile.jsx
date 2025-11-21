@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useBackground } from '../../../contexts/BackgroundContext'
 import { useGalleryNavigation } from '../../../hooks/animations'
 import chevronRightWhite from '../../../assets/images/chevron-right-white.svg'
@@ -15,6 +16,7 @@ import solution5 from '../../../assets/images/solution-5.png'
  * 单张大图 + 固定导航按钮 + 触摸滑动
  */
 const SolutionsMobile = () => {
+  const { t } = useTranslation('solutions')
   const { show3DBackground } = useBackground()
   const textColor = show3DBackground ? 'text-white' : 'text-bg-dark'
   const buttonTextColor = show3DBackground ? 'white' : 'black'
@@ -26,31 +28,34 @@ const SolutionsMobile = () => {
   const touchStartX = useRef(0)
   const touchEndX = useRef(0)
 
+  // 从翻译文件获取解决方案数据
+  const solutionItems = t('items', { returnObjects: true })
+
   const items = [
     {
       src: solution1,
-      title: 'Anti-Counterfeit Tax Stamps',
-      description: 'Advanced security printing solutions with multi-layer anti-counterfeiting technologies.'
+      title: solutionItems[0].title,
+      description: solutionItems[0].description
     },
     {
       src: solution2,
-      title: 'Secure Documents',
-      description: 'Highest level document security with tamper-evident design and UV reactive inks.'
+      title: solutionItems[1].title,
+      description: solutionItems[1].description
     },
     {
       src: solution3,
-      title: 'Anti-Counterfeit ID Cards',
-      description: 'State-of-the-art identification with biometric integration and holographic overlays.'
+      title: solutionItems[2].title,
+      description: solutionItems[2].description
     },
     {
       src: solution4,
-      title: 'Securities Printing',
-      description: 'Bank-grade security printing with intaglio technology and color-shifting inks.'
+      title: solutionItems[3].title,
+      description: solutionItems[3].description
     },
     {
       src: solution5,
-      title: 'Instant Lottery Tickets',
-      description: 'Innovative lottery solutions with secure random number generation.'
+      title: solutionItems[4].title,
+      description: solutionItems[4].description
     }
   ]
 

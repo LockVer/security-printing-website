@@ -11,5 +11,6 @@ export default {
     title: '最新技术',
     name: '凹版印刷',
     description: '3D 真彩动态景深效果',
+    viewMore: '查看更多'
   }
 }

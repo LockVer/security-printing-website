@@ -15,7 +15,7 @@ export default {
 
   // 语言选项
   language: {
-    en: 'EN',
-    cn: 'CN',
+    en: '英文',
+    cn: '中文',
   }
 }

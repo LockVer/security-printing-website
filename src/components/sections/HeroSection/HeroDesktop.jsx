@@ -1,4 +1,5 @@
 import React, { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useSlotMachineFlip, useImageZoom } from '../../../hooks/animations'
 import { useBackground } from '../../../contexts/BackgroundContext'
 import intaglioTech from '../../../assets/images/intaglio-tech.png'
@@ -10,6 +11,7 @@ import chevronRightBlack from '../../../assets/images/chevron-right-black.svg'
  * 左右布局：Mission Text | Technology Card
  */
 const HeroDesktop = () => {
+  const { t } = useTranslation('hero')
   const { show3DBackground } = useBackground()
   const viewMoreWhiteRef = useRef()
   const viewMoreOrangeRef = useRef()
@@ -34,14 +36,13 @@ const HeroDesktop = () => {
             className={`font-helvetica font-bold leading-tight ${textColor}`}
             style={{ fontSize: 'max(2rem, 3.5vw)', whiteSpace: 'nowrap' }}
           >
-            INNOVATIVE SECURITY PRINTING
+            {t('mainTitle')}
           </h1>
           <p
             className={`font-helvetica leading-relaxed ${textColor}`}
             style={{ fontSize: 'max(0.875rem, 1.25vw)', maxWidth: '85%' }}
           >
-            Safeguarding national tax governance security with innovative anti-counterfeiting technology,
-            becoming a trusted strategic partner for governments around the world!
+            {t('subtitle')}
           </p>
         </div>
 
@@ -79,7 +80,7 @@ const HeroDesktop = () => {
                   fontSize: 'max(1rem, 1vw)'
                 }}
               >
-                View More
+                {t('lastedTech.viewMore')}
               </span>
               <span
                 ref={viewMoreOrangeRef}
@@ -90,7 +91,7 @@ const HeroDesktop = () => {
                   fontSize: 'max(1rem, 1vw)'
                 }}
               >
-                View More
+                {t('lastedTech.viewMore')}
               </span>
             </div>
             <div
@@ -122,7 +123,7 @@ const HeroDesktop = () => {
               className="font-helvetica text-black"
               style={{ fontSize: 'max(0.75rem, 0.75vw)' }}
             >
-              Lasted Technology
+              {t('lastedTech.title')}
             </p>
             {/* Technology details */}
             <div
@@ -161,13 +162,13 @@ const HeroDesktop = () => {
                   className="font-helvetica font-normal text-black"
                   style={{ fontSize: 'max(1.5rem, 1.5vw)' }}
                 >
-                  INTAGLIO
+                  {t('lastedTech.name')}
                 </h3>
                 <p
                   className="font-helvetica font-normal text-black leading-tight"
                   style={{ fontSize: 'max(1rem, 1vw)' }}
                 >
-                  3D True Color Dynamic Depth Effect
+                  {t('lastedTech.description')}
                 </p>
               </div>
             </div>
