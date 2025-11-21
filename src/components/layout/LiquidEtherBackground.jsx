@@ -93,11 +93,11 @@ const LiquidEtherBackground = ({ children }) => {
             resolution={0.5}
             isBounce={false}
             autoDemo={true}
-            autoSpeed={0.6}
-            autoIntensity={2.2}
+            autoSpeed={1.2}
+            autoIntensity={3.5}
             takeoverDuration={0.25}
-            autoResumeDelay={3000}
-            autoRampDuration={0.6}
+            autoResumeDelay={500}
+            autoRampDuration={0.3}
           />
         </div>
       )}
