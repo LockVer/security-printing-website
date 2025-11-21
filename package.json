@@ -17,7 +17,8 @@
     "ogl": "^1.0.11",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-i18next": "^16.3.5"
+    "react-i18next": "^16.3.5",
+    "three": "^0.181.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.17",

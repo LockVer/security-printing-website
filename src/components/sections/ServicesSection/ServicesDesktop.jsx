@@ -85,8 +85,13 @@ const ServicesDesktop = () => {
                       ref={imageRef}
                       src={service.image}
                       alt={service.title}
+                      loading="lazy"
                       className="w-full h-full object-cover"
-                      style={{ transformOrigin: 'center center' }}
+                      style={{
+                        transformOrigin: 'center center',
+                        willChange: 'transform',
+                        transform: 'translateZ(0)'
+                      }}
                     />
                     {/* Dark Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40"></div>
