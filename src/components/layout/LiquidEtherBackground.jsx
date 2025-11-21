@@ -41,7 +41,7 @@ const LiquidEtherBackground = ({ children }) => {
   return (
     <BackgroundContext.Provider value={{ show3DBackground }}>
       {show3DBackground && (
-        <div className="fixed inset-0 z-0">
+        <div className="fixed inset-0 z-0 animate-fadeIn">
           <LiquidEther
             colors={['#000000', '#4c1900', '#d94f00', '#ff8833', '#ffaa66']}
             mouseForce={20}
