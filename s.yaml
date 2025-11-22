@@ -3,13 +3,17 @@ name: security-printing-app
 access: default
 
 vars:
-  region: cn-hangzhou
+  region: cn-shenzhen
   serviceName: security-printing-service
   functionName: security-printing-function
 
 resources:
   security_printing:
     component: fc3
+    actions:
+      pre-deploy:
+        - run: npm run build
+          path: ./
     props:
       region: ${vars.region}
       functionName: ${vars.functionName}
