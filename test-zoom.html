@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 50px; }
+  .container {
+    position: relative;
+    width: max(28.5rem, 28.5vw);
+    height: max(11.25rem, 11.25vw);
+    border: 2px solid red;
+  }
+  .button {
+    position: absolute;
+    right: 8%;
+    bottom: 18%;
+    font-size: max(0.875rem, 0.95vw);
+    background: yellow;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="button">View More →</div>
+</div>
+<p>Container width: <span id="width"></span></p>
+<p>Button font size: <span id="fontSize"></span></p>
+<script>
+  const container = document.querySelector('.container');
+  const button = document.querySelector('.button');
+  document.getElementById('width').textContent = container.offsetWidth + 'px';
+  document.getElementById('fontSize').textContent = getComputedStyle(button).fontSize;
+</script>
+</body>
+</html>

@@ -51,7 +51,8 @@ const HeroDesktop = () => {
           className="flex-shrink-0 relative"
           style={{
             width: 'max(28.5rem, 28.5vw)',
-            height: 'max(11.25rem, 11.25vw)'
+            height: 'max(11.25rem, 11.25vw)',
+            overflow: 'visible'
           }}
         >
           {/* SVG Background */}
@@ -65,8 +66,8 @@ const HeroDesktop = () => {
           <div
             className="absolute flex flex-row gap-0.5 justify-start items-center z-20 cursor-pointer"
             style={{
-              left: '74.5%',
-              top: '75.5%'
+              right: '8%',
+              bottom: '18%'
             }}
             onMouseEnter={play}
             onMouseLeave={reverse}
@@ -77,7 +78,7 @@ const HeroDesktop = () => {
                 className="block font-helvetica text-black whitespace-nowrap"
                 style={{
                   lineHeight: '1em',
-                  fontSize: 'max(1rem, 1vw)'
+                  fontSize: 'clamp(0.75rem, 0.9vw, 1rem)'
                 }}
               >
                 {t('lastedTech.viewMore')}
@@ -88,7 +89,7 @@ const HeroDesktop = () => {
                 style={{
                   top: '1em',
                   lineHeight: '1em',
-                  fontSize: 'max(1rem, 1vw)'
+                  fontSize: 'clamp(0.75rem, 0.9vw, 1rem)'
                 }}
               >
                 {t('lastedTech.viewMore')}
@@ -97,8 +98,8 @@ const HeroDesktop = () => {
             <div
               className="flex items-center justify-center"
               style={{
-                width: 'max(1rem, 1vw)',
-                height: 'max(1rem, 1vw)'
+                width: 'clamp(0.75rem, 0.9vw, 1rem)',
+                height: 'clamp(0.75rem, 0.9vw, 1rem)'
               }}
             >
               <img
