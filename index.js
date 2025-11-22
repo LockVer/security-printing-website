@@ -5,6 +5,7 @@ import { join, extname } from 'path';
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
@@ -19,18 +20,41 @@ const MIME_TYPES = {
   '.eot': 'application/vnd.ms-fontobject',
   '.otf': 'font/otf',
   '.txt': 'text/plain; charset=utf-8',
-  '.xml': 'application/xml; charset=utf-8'
+  '.xml': 'application/xml; charset=utf-8',
+  '.webp': 'image/webp'
 };
 
 /**
- * 阿里云函数计算 HTTP 触发器处理函数
+ * 判断是否为二进制文件
+ */
+function isBinary(contentType) {
+  return contentType.startsWith('image/') ||
+         contentType.startsWith('font/') ||
+         contentType === 'application/vnd.ms-fontobject' ||
+         contentType === 'application/octet-stream';
+}
+
+/**
+ * 阿里云函数计算 FC 3.0 HTTP 触发器处理函数
  * 用于托管静态网站（Vite 构建产物）
  */
-export const handler = async (req, res, context) => {
+export const handler = async (request, response, context) => {
   try {
-    // 获取请求路径，移除查询参数
-    let requestPath = req.path || req.url || '/';
+    // 打印请求信息用于调试
+    console.log('=== Request Debug Info ===');
+    console.log('Method:', request.method);
+    console.log('URL:', request.url);
+    console.log('Path:', request.path);
+    console.log('Headers:', JSON.stringify(request.headers));
+    console.log('Query:', request.queries);
+
+    // 获取请求路径
+    let requestPath = request.path || request.url || '/';
+
+    // 移除查询参数
     requestPath = requestPath.split('?')[0];
+
+    console.log('Parsed path:', requestPath);
 
     // 标准化路径
     if (requestPath === '' || requestPath === '/') {
@@ -41,7 +65,8 @@ export const handler = async (req, res, context) => {
     const distPath = join(process.cwd(), 'dist');
     let filePath = join(distPath, requestPath);
 
-    console.log(`Request: ${requestPath} -> ${filePath}`);
+    console.log('Looking for file:', filePath);
+    console.log('File exists:', existsSync(filePath));
 
     // 如果文件不存在，尝试几种策略
     if (!existsSync(filePath)) {
@@ -49,51 +74,52 @@ export const handler = async (req, res, context) => {
       const indexPath = join(filePath, 'index.html');
       if (existsSync(indexPath)) {
         filePath = indexPath;
+        console.log('Using index.html from directory');
       }
       // 2. 对于 SPA，所有未匹配的路由返回 index.html
       else {
         filePath = join(distPath, 'index.html');
         if (!existsSync(filePath)) {
-          return {
-            statusCode: 404,
-            headers: {
-              'content-type': 'text/html; charset=utf-8'
-            },
-            body: '<h1>404 Not Found</h1><p>The requested resource was not found.</p>'
-          };
+          console.error('index.html not found in dist folder');
+          response.setStatusCode(404);
+          response.setHeader('content-type', 'text/html; charset=utf-8');
+          response.send('<h1>404 Not Found</h1><p>The requested resource was not found.</p>');
+          return;
         }
+        console.log('Fallback to index.html for SPA routing');
       }
     }
 
     // 读取文件内容
     const content = readFileSync(filePath);
+    console.log('File size:', content.length, 'bytes');
 
     // 获取文件扩展名并确定 MIME 类型
     const ext = extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    console.log('Content-Type:', contentType);
 
-    // 返回响应
-    return {
-      statusCode: 200,
-      headers: {
-        'content-type': contentType,
-        'cache-control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000',
-        'x-fc-status': 'success'
-      },
-      isBase64Encoded: !contentType.includes('text') && !contentType.includes('json') && !contentType.includes('javascript'),
-      body: !contentType.includes('text') && !contentType.includes('json') && !contentType.includes('javascript')
-        ? content.toString('base64')
-        : content.toString('utf-8')
-    };
+    // 设置响应头
+    response.setStatusCode(200);
+    response.setHeader('content-type', contentType);
+    response.setHeader('cache-control', ext === '.html' ? 'no-cache' : 'public, max-age=31536000');
+
+    // 根据文件类型返回内容
+    if (isBinary(contentType)) {
+      console.log('Sending as binary (base64)');
+      response.send(content.toString('base64'), true); // true 表示 base64 编码
+    } else {
+      console.log('Sending as text');
+      response.send(content.toString('utf-8'));
+    }
 
   } catch (error) {
-    console.error('Error handling request:', error);
-    return {
-      statusCode: 500,
-      headers: {
-        'content-type': 'text/html; charset=utf-8'
-      },
-      body: `<h1>500 Internal Server Error</h1><p>${error.message}</p>`
-    };
+    console.error('=== Error ===');
+    console.error('Error message:', error.message);
+    console.error('Error stack:', error.stack);
+
+    response.setStatusCode(500);
+    response.setHeader('content-type', 'text/html; charset=utf-8');
+    response.send(`<h1>500 Internal Server Error</h1><pre>${error.message}\n\n${error.stack}</pre>`);
   }
 };
