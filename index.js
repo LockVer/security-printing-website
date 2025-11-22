@@ -38,18 +38,20 @@ function isBinary(contentType) {
  * 阿里云函数计算 FC 3.0 HTTP 触发器处理函数
  * 用于托管静态网站（Vite 构建产物）
  */
-export const handler = async (request) => {
+export const handler = async (event, context) => {
   try {
-    // 打印请求信息用于调试
-    console.log('=== Request Debug Info ===');
-    console.log('Method:', request.method);
-    console.log('URL:', request.url);
-    console.log('Path:', request.path);
-    console.log('Headers:', JSON.stringify(request.headers));
-    console.log('Query:', request.queries);
+    // FC 3.0 的 event 是 Buffer，需要先转换成 JSON
+    let eventObj = event;
+    if (Buffer.isBuffer(event)) {
+      const eventStr = event.toString('utf-8');
+      eventObj = JSON.parse(eventStr);
+      console.log('=== Parsed Event ===');
+      console.log('rawPath:', eventObj.rawPath);
+      console.log('method:', eventObj.requestContext?.http?.method);
+    }
 
     // 获取请求路径
-    let requestPath = request.path || request.url || '/';
+    let requestPath = eventObj.rawPath || eventObj.path || eventObj.requestContext?.http?.path || '/';
 
     // 移除查询参数
     requestPath = requestPath.split('?')[0];
