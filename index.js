@@ -38,7 +38,7 @@ function isBinary(contentType) {
  * 阿里云函数计算 FC 3.0 HTTP 触发器处理函数
  * 用于托管静态网站（Vite 构建产物）
  */
-export const handler = async (request, response, context) => {
+export const handler = async (request) => {
   try {
     // 打印请求信息用于调试
     console.log('=== Request Debug Info ===');
@@ -81,10 +81,13 @@ export const handler = async (request, response, context) => {
         filePath = join(distPath, 'index.html');
         if (!existsSync(filePath)) {
           console.error('index.html not found in dist folder');
-          response.setStatusCode(404);
-          response.setHeader('content-type', 'text/html; charset=utf-8');
-          response.send('<h1>404 Not Found</h1><p>The requested resource was not found.</p>');
-          return;
+          return {
+            statusCode: 404,
+            headers: {
+              'content-type': 'text/html; charset=utf-8'
+            },
+            body: '<h1>404 Not Found</h1><p>The requested resource was not found.</p>'
+          };
         }
         console.log('Fallback to index.html for SPA routing');
       }
@@ -98,28 +101,31 @@ export const handler = async (request, response, context) => {
     const ext = extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     console.log('Content-Type:', contentType);
+    console.log('Is binary:', isBinary(contentType));
 
-    // 设置响应头
-    response.setStatusCode(200);
-    response.setHeader('content-type', contentType);
-    response.setHeader('cache-control', ext === '.html' ? 'no-cache' : 'public, max-age=31536000');
-
-    // 根据文件类型返回内容
-    if (isBinary(contentType)) {
-      console.log('Sending as binary (base64)');
-      response.send(content.toString('base64'), true); // true 表示 base64 编码
-    } else {
-      console.log('Sending as text');
-      response.send(content.toString('utf-8'));
-    }
+    // 返回响应
+    const isBinaryFile = isBinary(contentType);
+    return {
+      statusCode: 200,
+      headers: {
+        'content-type': contentType,
+        'cache-control': ext === '.html' ? 'no-cache' : 'public, max-age=31536000'
+      },
+      isBase64Encoded: isBinaryFile,
+      body: isBinaryFile ? content.toString('base64') : content.toString('utf-8')
+    };
 
   } catch (error) {
     console.error('=== Error ===');
     console.error('Error message:', error.message);
     console.error('Error stack:', error.stack);
 
-    response.setStatusCode(500);
-    response.setHeader('content-type', 'text/html; charset=utf-8');
-    response.send(`<h1>500 Internal Server Error</h1><pre>${error.message}\n\n${error.stack}</pre>`);
+    return {
+      statusCode: 500,
+      headers: {
+        'content-type': 'text/html; charset=utf-8'
+      },
+      body: `<h1>500 Internal Server Error</h1><pre>${error.message}\n\n${error.stack}</pre>`
+    };
   }
 };
