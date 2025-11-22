@@ -61,6 +61,11 @@ export const handler = async (request) => {
       requestPath = '/index.html';
     }
 
+    // 移除开头的 / 以避免 path.join 将其视为绝对路径
+    if (requestPath.startsWith('/')) {
+      requestPath = requestPath.substring(1);
+    }
+
     // 构建文件完整路径
     const distPath = join(process.cwd(), 'dist');
     let filePath = join(distPath, requestPath);
