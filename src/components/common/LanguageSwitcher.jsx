@@ -144,7 +144,7 @@ const LanguageSwitcher = ({ isDarkBackground = false }) => {
               height: '1px',
               backgroundColor: isDarkBackground ? 'white' : 'black',
               bottom: '0px'
-            }}
+            }} 
           />
         )}
       </button>
@@ -164,3 +164,4 @@ const LanguageSwitcher = ({ isDarkBackground = false }) => {
 }
 
 export default LanguageSwitcher
+ 
